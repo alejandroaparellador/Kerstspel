@@ -5,7 +5,8 @@
 <title>Kerstspel 2026</title>
 <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kerstspel">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="/config.js"></script>
-<style>.fbtake{position:fixed;inset:0;z-index:9999;background:#0b1a22ee;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}.fbtake .card{max-width:420px;display:flex;flex-direction:column;gap:14px;align-items:center}</style>
+<style>.fbtake{position:fixed;inset:0;z-index:9999;background:#0b1a22ee;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}.fbtake .card{max-width:420px;display:flex;flex-direction:column;gap:14px;align-items:center}.xpl{margin:12px auto 4px;max-width:720px;background:rgba(255,215,90,.12);border:1px solid rgba(255,215,90,.45);border-radius:14px;padding:10px 14px;text-align:left;font-size:16px;line-height:1.35;animation:pop .4s ease both}.xpl b{display:block;color:#ffd75a;font-size:14px;margin-bottom:3px}.xpl.hx{font-size:14px}
+</style>
 <style>
 :root{--gold:#ffcf4a;--gold2:#e9980f;--red:#ef4058;--green:#25b46b;--blue:#3b82f6;--mut:rgba(255,255,255,.68);--line:rgba(255,255,255,.15);--glass:rgba(255,255,255,.08);
 --font:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
@@ -538,6 +539,18 @@ body.demo #root{display:flex;align-items:center;justify-content:center;gap:30px;
 .dstrip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:rgba(10,16,44,.8);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
 .dstrip .dstat{font-size:12.5px;color:var(--mut);font-weight:700;margin-right:6px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media (max-width:600px){.hroot{grid-template-rows:auto 38% 1fr}.hroot.cmp{grid-template-rows:auto 24% 1fr}
+.hmain{padding:6px}.hmain>.wrap{transform:scale(.55);width:181.8%!important;height:181.8%!important}
+.hroot.cmp .hmain>.wrap{transform:scale(.4);width:250%!important;height:250%!important}
+.hbar{flex-wrap:nowrap;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px}.hbar .cl{display:none}.hbar .st>*{font-size:11px!important;padding:4px 8px!important;gap:3px}
+.hbar .logo{font-size:0;gap:0;flex:none}.hbar .logo svg,.hbar .logo img{width:22px;height:22px}
+.hbar>.hst{display:none}
+.hbar .st{flex-wrap:nowrap;overflow-x:auto;gap:5px;min-width:0;scrollbar-width:none}.hbar .st::-webkit-scrollbar{display:none}
+.hbar .st>*{flex:none;font-size:11px;padding:4px 8px}
+.hzb{width:36px;height:36px;font-size:18px;right:6px;bottom:6px}}
+@media (max-width:900px){.hbar{flex-wrap:nowrap}.hbar>.hst{display:none}.hbar .logo b{display:none}.hbar .st{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none}.hbar .st>*{flex:none}}
+.hver{opacity:.35;font-size:11px;text-align:center;margin-top:14px}
+.hans{background:rgba(255,215,90,.1);border:1px solid rgba(255,215,90,.45);border-radius:14px;padding:12px 14px;line-height:1.4}.hans .hq{font-size:13px;opacity:.75;margin-bottom:6px}.hans .ha{font-size:18px;font-weight:800;color:#7dffa8;margin-bottom:6px}.hans .hw{font-size:15px}.hans .hw b{color:#ffd75a}
 </style></head><body>
 <svg id="defs" aria-hidden="true"><defs>
 <clipPath id="avc" clipPathUnits="userSpaceOnUse"><circle cx="50" cy="50" r="48"/></clipPath>
@@ -597,11 +610,11 @@ function nq(rep){
   const y=g.ty,keep=false;
   if(!keep){
     if(y==='q'){const pk=g.pat&&g.pat[g.i]&&!rep?g.pat[g.i]:(Math.random()<.4?'k':'a'),useK=pk==='k';const pool=useK?C.qk:C.q,it=pool[pick(useK?'qk':'q',pool.length)],ord=shuf([0,1,2,3]);
-      g.q=[it[0],it[1]];g.opt=ord.map(k=>[it[2][k],it[3][k]]);g.ok=ord.indexOf(it[4]);g.aud=useK?'k':'a';g.pic=it[5]||null;g.pica=it[6]||null}
+      g.q=[it[0],it[1]];g.opt=ord.map(k=>[it[2][k],it[3][k]]);g.ok=ord.indexOf(it[4]);g.aud=useK?'k':'a';g.pic=it[5]||null;g.pica=it[6]||null;g.x=it.x||null}
     if(y==='m'){const mk='sp';g.mk=mk;const L2=mk==='mel'?C.mel:C.songs,mi=pick(mk,L2.length),ot=shuf([...Array(L2.length).keys()].filter(i=>i!==mi)).slice(0,3),ord=shuf([mi].concat(ot));g.mi=mi;
       g.opt=ord.map(i=>mk==='mel'?[L2[i][0],L2[i][1]]:[L2[i][0]+' – '+L2[i][1],L2[i][0]+' – '+L2[i][1]]);g.ok=ord.indexOf(mi);g.q=mk==='mel'?['🎹 Welk kerstlied speelt de tablet?','🎹 ¿Qué villancico está tocando la tablet?']:['🎧 Welk nummer hoor je?','🎧 ¿Qué canción está sonando?']}
     if(y==='p')g.q=C.p[pick('p',C.p.length)];
-    if(y==='e'){const it=C.e[pick('e',C.e.length)];g.q=[it[0],it[1]];g.a=it[2];g.u=[it[3]||'',it[4]||'']}
+    if(y==='e'){const it=C.e[pick('e',C.e.length)];g.q=[it[0],it[1]];g.a=it[2];g.u=[it[3]||'',it[4]||''];g.x=it.x||null}
     if(y==='f'){const uf=S.used.f=S.used.f||[];let pool=Object.keys(S.facts).filter(n=>isP(n)&&!uf.includes(n));if(!pool.length){uf.length=0;pool=Object.keys(S.facts).filter(isP)}g.au=pickA(pool);uf.push(g.au);g.txt=S.facts[g.au];g.q=1}
     if(y==='d'){const on=online.filter(isP),ud=S.used.dr=S.used.dr||[];let pool=on.filter(n=>!ud.includes(n));if(!pool.length){ud.length=0;pool=on.length?on:N()}
       const pf=O.preferDrawer&&O.preferDrawer();g.dr=pf&&pool.includes(pf)&&!ud.includes(pf)&&g.i===0?pf:pickA(pool);ud.push(g.dr);
@@ -651,7 +664,7 @@ function fin(){
   if(y==='t'){const o=Object.keys(g.taps).filter(n=>isP(n)&&g.taps[n]>0).map(n=>[n,g.taps[n]]).sort((x,z)=>z[1]-x[1]);o.forEach((x,i)=>{const p=M([1000,800,650][i]||Math.max(150,450-(i-3)*50));P(x[0],p);x.push(p)});r.o=o}
   if(y==='d'){r.w=g.wi;r.dr=g.dr;r.img=g.img;r.ok=[];Object.keys(A).forEach(n=>{const ok=A[n].v===g.wi;if(ok)r.ok.push(n);P(n,ok?M(sp(A[n].ms,DUR.d)+streak(n,true)):(streak(n,false),0))});if(r.ok.length)P(g.dr,M(250*r.ok.length))}
   if('qpfdm'.includes(y))online.filter(n=>isP(n)&&!A[n]&&n!==g.au&&n!==g.dr).forEach(n=>S.stk[n]=0);
-  r.mult=S.mult;g.res=r;S.m='result';S.until=now()+TM.result+(y==='d'||y==='f'||y==='q'||y==='m'?1500:0)}
+  if(g.x)r.x=g.x;r.mult=S.mult;g.res=r;S.m='result';S.until=now()+TM.result+(y==='d'||y==='f'||y==='q'||y==='m'?1500:0)+(g.x?5000:0)}
 function shift(d){S.until+=d;S.next+=d;const g=S.g;if(g){g.st+=d;g.end+=d;if(g.go)g.go+=d}}
 const H={
   introAll(){S.intro=now()},
@@ -737,7 +750,7 @@ function pub(vw){
       if(g.ty==='d'){o.dr=g.dr;o.opt=g.opt.map(i=>C.d[i].concat(i));if(me&&me===g.dr){if(g.wi!=null)o.w=C.d[g.wi];else o.wc=g.wc.map(i=>C.d[i].concat(i))}else o.img=g.img}
       if(g.ty==='t')o.taps=g.taps;
       if(me){o.my=g.ans[me]||null;o.gift=g.gift[me]||null}
-      if(host){o.ok=g.ok;o.au=g.au;o.a=g.a;o.wi=g.wi;o.ans=g.ans;o.mi=g.mi}
+      if(host){o.x=g.x||null;o.ok=g.ok;o.au=g.au;o.a=g.a;o.wi=g.wi;o.ans=g.ans;o.mi=g.mi}
       if(S.m==='result')o.res=g.res}}
   return o}
 return {S:()=>S,act,tick,pub,launch,setOnline:a=>{online=a},online:()=>online,players:N}}
@@ -1101,6 +1114,110 @@ C.d=C.d.concat([['olifant','elefante','🐘'],['giraf','jirafa','🦒'],['pingu�
 rep(C.qk,'¿En qué club de hockey juega June',T('Bij welke hockeyclub speelt June?','¿En qué club de hockey juega June?',['HCM','MHC Bemmel 800','AMHC Upward','Arnhemsche HC']));
 })();
 
+(function(){const C=KerstEngine.C;C.e=C.e.filter((e,i,a)=>a.findIndex(z=>z[2]===e[2]&&(z[1]===e[1]||(z[4]===e[4]&&/Dom/.test(z[1])&&/Dom/.test(e[1]))))===i);
+})();
+// ===== Explicaciones ("¿por qué?") =====
+(function(){const C=KerstEngine.C;
+const X=[
+// [inicio de la pregunta en español, explicación ES, explicación NL]
+['¿En qué país nació la tradición del árbol de Navidad moderno','La costumbre de poner un abeto decorado en casa nació en Alemania (siglo XVI). Se hizo famosa en todo el mundo cuando la reina Victoria y el príncipe Alberto (alemán) la pusieron de moda en Inglaterra.','De versierde kerstboom in huis komt uit Duitsland (16e eeuw). Hij werd wereldberoemd toen koningin Victoria en de Duitse prins Albert hem in Engeland populair maakten.'],
+['¿Qué noche es “pakjesavond”','El día de San Nicolás es el 6 de diciembre; los regalos se dan la víspera, la noche del 5. Por eso se llama “pakjesavond”: la noche de los paquetes.','Sinterklaas is jarig op 6 december; de cadeaus komen de avond ervoor, op 5 december. Vandaar: pakjesavond.'],
+['¿De qué país es originaria la flor de Pascua','Es una planta mexicana, que allí florece en diciembre. La llevó a EE. UU. el diplomático Joel Poinsett; por eso en inglés se llama “poinsettia”.','De kerstster komt uit Mexico, waar hij in december bloeit. De Amerikaanse diplomaat Joel Poinsett nam hem mee; daarom heet hij in het Engels “poinsettia”.'],
+['¿Qué país regala cada año el árbol de Navidad de Trafalgar','Oslo lo regala cada año desde 1947 para dar las gracias al Reino Unido por su ayuda durante la Segunda Guerra Mundial.','Oslo geeft de boom sinds 1947 elk jaar als dank voor de Britse hulp in de Tweede Wereldoorlog.'],
+['¿Cuántas selecciones jugaron el Mundial 2026','Fue el primer Mundial con 48 selecciones; hasta 2022 jugaban 32.','Het was het eerste WK met 48 landen; tot en met 2022 waren het er 32.'],
+['¿Quién marcó el único gol de la final del Mundial 2026','España ganó 1-0 a Argentina con un gol de Ferran Torres en la prórroga, en el minuto 106. Es la segunda estrella de España (la primera, en 2010).','Spanje won met 1-0 van Argentinië door een goal van Ferran Torres in de verlenging (106e minuut). Het is de tweede wereldtitel van Spanje, na 2010.'],
+['¿Cuántas provincias tienen los Países Bajos','Son 12. La última en crearse fue Flevoland (1986), hecha casi entera con tierra ganada al mar; antes eran 11.','Het zijn er 12. Flevoland kwam er als laatste bij (1986), bijna helemaal op land dat op de zee is gewonnen.'],
+['¿En qué ciudad están el gobierno y el parlamento','La capital oficial es Ámsterdam (lo dice la Constitución), pero el gobierno, el parlamento y el trabajo del rey están en La Haya. Es un caso casi único en el mundo.','De officiële hoofdstad is Amsterdam (volgens de Grondwet), maar regering, parlement en het werkpaleis van de koning zitten in Den Haag.'],
+['¿Qué día se celebra el Día del Rey','Es el cumpleaños del rey Guillermo Alejandro: 27 de abril. Cuando cae en domingo se celebra el sábado 26. Con la reina Beatrix era el 30 de abril (Koninginnedag).','Het is de verjaardag van koning Willem-Alexander: 27 april. Valt die op zondag, dan wordt het zaterdag 26 april. Onder Beatrix was het 30 april (Koninginnedag).'],
+['¿Cuál es el mayor puerto de Europa','Róterdam mueve más mercancía que ningún otro puerto europeo; durante décadas fue incluso el mayor del mundo.','Rotterdam verwerkt meer goederen dan welke Europese haven ook; decennialang was het zelfs de grootste haven ter wereld.'],
+['¿Cuál es el punto más alto de los Países Bajos','El Vaalserberg (322 m) está en Limburgo, donde se juntan Países Bajos, Bélgica y Alemania. Se dice “en Europa” porque el punto más alto de todo el Reino está en el Caribe: el Mount Scenery de Saba (887 m).','De Vaalserberg (322 m) ligt in Limburg, bij het drielandenpunt. “In Europa”, want het hoogste punt van het hele Koninkrijk is Mount Scenery op Saba (887 m).'],
+['¿Qué provincias une el dique Afsluitdijk','El dique (32 km) une Den Oever (Holanda Septentrional) con Frisia. Cerró en 1932 el mar interior Zuiderzee, que pasó a ser el lago IJsselmeer.','De dijk (32 km) verbindt Den Oever (Noord-Holland) met Friesland. Hij sloot in 1932 de Zuiderzee af, die het IJsselmeer werd.'],
+['¿De qué ciudad es originario el stroopwafel','El stroopwafel se inventó en Gouda (hacia 1800), según la tradición con restos de masa y sirope. Gouda también es famosa por su queso.','De stroopwafel is rond 1800 in Gouda bedacht, volgens de overlevering met restjes deeg en stroop.'],
+['¿Cómo se llama el himno neerlandés','El Wilhelmus está considerado el himno nacional más antiguo del mundo: la letra es de hacia 1570.','Het Wilhelmus geldt als het oudste volkslied ter wereld: de tekst is van rond 1570.'],
+['¿Qué ciudad tiene el apodo de “Mokum”','“Mokum” viene del yidis y significa “lugar”. Los judíos de Ámsterdam llamaban así a su ciudad: “Mokum Alef”, la ciudad A.','“Mokum” komt uit het Jiddisch en betekent “plaats”. Joodse Amsterdammers noemden hun stad “Mokum Alef”: de stad A.'],
+['¿Cuántas provincias llevan “Holanda”','Solo dos: Holanda Septentrional y Holanda Meridional. “Holanda” es en realidad esa región; el país se llama Países Bajos.','Maar twee: Noord-Holland en Zuid-Holland. “Holland” is eigenlijk alleen die regio; het land heet Nederland.'],
+['¿Qué patinadora ganó oro olímpico en cinco Juegos','Ireen Wüst ganó oro en 2006, 2010, 2014, 2018 y 2022: la primera deportista de la historia con oro individual en cinco Juegos Olímpicos.','Ireen Wüst won goud in 2006, 2010, 2014, 2018 en 2022: de eerste sporter ooit met individueel goud op vijf Spelen.'],
+['¿Cuántos títulos mundiales de F1 seguidos ganó Max','Max Verstappen fue campeón cuatro años seguidos, de 2021 a 2024. En 2025 el título fue para Lando Norris.','Max Verstappen werd vier jaar op rij kampioen, van 2021 tot en met 2024. In 2025 won Lando Norris.'],
+['¿Dónde se corrió este año (2026) el último Gran Premio','El GP de Países Bajos volvió a Zandvoort en 2021 y su sexta y última edición fue en agosto de 2026; la ganó Lando Norris. Los organizadores decidieron no renovarlo.','De Dutch GP kwam in 2021 terug in Zandvoort; de zesde en laatste editie was in augustus 2026 (winnaar Lando Norris).'],
+['¿Cuántos habitantes tienen más o menos los Países Bajos','Los Países Bajos superaron los 18 millones de habitantes en 2024.','Nederland telt sinds 2024 meer dan 18 miljoen inwoners.'],
+['¿Sobre qué río está Róterdam','El Nieuwe Maas, que, a pesar de su nombre (“Nuevo Mosa”), es en realidad un brazo del Rin.','De Nieuwe Maas, die ondanks de naam eigenlijk een tak van de Rijn is.'],
+['¿Qué se pone en el biscote cuando nace un bebé','“Muisjes”: semillas de anís cubiertas de azúcar, rosas y blancas para una niña, azules y blancas para un niño. Es tradición desde el siglo XVII.','Beschuit met muisjes: suikerlaagjes rond anijszaad. Roze-wit voor een meisje, blauw-wit voor een jongen. Traditie sinds de 17e eeuw.'],
+['¿Cuántos habitantes tiene España','Según el INE, España tenía 49,8 millones de habitantes el 1 de julio de 2026: ¡casi 50 millones!','Volgens het Spaanse statistiekbureau had Spanje op 1 juli 2026 49,8 miljoen inwoners: bijna 50 miljoen.'],
+['¿Cuál es la capital de Australia','No es Sídney: Canberra se construyó a propósito como capital (1913) porque Sídney y Melbourne no se ponían de acuerdo.','Niet Sydney: Canberra werd speciaal als hoofdstad gebouwd (1913), omdat Sydney en Melbourne het niet eens werden.'],
+['¿Cuál es la capital de Canadá','No es Toronto: la reina Victoria eligió Ottawa en 1857, a medio camino entre Toronto y Montreal.','Niet Toronto: koningin Victoria koos in 1857 Ottawa, tussen Toronto en Montreal in.'],
+['¿Cuál es el país más pequeño del mundo','La Ciudad del Vaticano mide 0,44 km² (menos que muchos parques) y tiene unos 800 habitantes.','Vaticaanstad is 0,44 km² groot en heeft ongeveer 800 inwoners.'],
+['¿Cuál es el símbolo químico del oro','Au viene del latín “aurum”, oro.','Au komt van het Latijnse “aurum”: goud.'],
+['¿Qué país tiene más habitantes desde 2023','Según la ONU, India superó a China en 2023 y es ahora el país más poblado del mundo.','Volgens de VN haalde India in 2023 China in als land met de meeste inwoners.'],
+['¿Qué escritor se escondía tras el seudónimo Multatuli','Eduard Douwes Dekker firmó como Multatuli (en latín, “he sufrido mucho”). En “Max Havelaar” (1860) denunció los abusos coloniales en Java.','Eduard Douwes Dekker schreef als Multatuli (Latijn: “ik heb veel geleden”). In Max Havelaar (1860) klaagde hij het koloniale misbruik op Java aan.'],
+['¿Qué ciudad presume de ser la más antigua','Nijmegen fue una ciudad romana (Ulpia Noviomagus) y celebró sus 2000 años en 2005.','Nijmegen was een Romeinse stad (Ulpia Noviomagus) en vierde in 2005 zijn 2000-jarig bestaan.'],
+['¿En qué año fue la gran inundación de Zelanda','En la noche del 31 de enero al 1 de febrero de 1953 una tormenta rompió los diques: murieron 1.836 personas. Por eso se construyó el Plan Delta.','In de nacht van 31 januari op 1 februari 1953 braken de dijken door: 1836 doden. Daarom kwamen de Deltawerken.'],
+['¿En qué localidad está el museo Kröller-Müller','Está en Otterlo, dentro del Parque Nacional De Hoge Veluwe. Tiene la segunda colección de Van Gogh más grande del mundo.','In Otterlo, midden in Nationaal Park De Hoge Veluwe. Het heeft de op één na grootste Van Gogh-collectie ter wereld.'],
+['¿En qué ciudad se fundó Philips','Philips nació en Eindhoven en 1891 fabricando bombillas. Hoy su sede está en Ámsterdam, pero el estadio del PSV todavía se llama Philips Stadion.','Philips begon in 1891 in Eindhoven met gloeilampen. Het hoofdkantoor zit nu in Amsterdam, maar het PSV-stadion heet nog steeds Philips Stadion.'],
+['¿Quién fue el último neerlandés en ganar el Tour','Joop Zoetemelk ganó en 1980. Ningún neerlandés ha vuelto a ganarlo desde entonces.','Joop Zoetemelk won in 1980. Sindsdien heeft geen Nederlander de Tour meer gewonnen.'],
+['¿Cuántas Elfstedentocht oficiales se han patinado','Solo 15: la primera en 1909 y la última en 1997. Hace falta hielo de al menos 15 cm en los casi 200 km de recorrido, y casi nunca hace tanto frío.','Maar 15: de eerste in 1909, de laatste in 1997. Er moet overal minstens 15 cm ijs liggen op de bijna 200 km.'],
+['¿Cómo se llamaba Nueva York cuando era neerlandesa','Nieuw-Amsterdam. Los ingleses la tomaron en 1664 y la llamaron New York; a cambio, Países Bajos se quedó con Surinam (1667).','Nieuw-Amsterdam. De Engelsen namen het in 1664 in en noemden het New York; Nederland kreeg er later Suriname voor terug (1667).'],
+['¿Cuántos países forman el Reino de los Países Bajos','Cuatro: Países Bajos, Aruba, Curazao y Sint Maarten. Bonaire, Sint Eustatius y Saba son municipios especiales de los Países Bajos.','Vier: Nederland, Aruba, Curaçao en Sint Maarten. Bonaire, Sint Eustatius en Saba zijn bijzondere gemeenten van Nederland.'],
+['¿Cuál es la capital de Güeldres','Arnhem, aunque Nijmegen es más grande.','Arnhem, ook al is Nijmegen groter.'],
+['¿Cuál es la capital de Flevoland','Lelystad, aunque Almere es mucho más grande. Lleva el nombre de Cornelis Lely, el ingeniero del Afsluitdijk.','Lelystad, hoewel Almere veel groter is. De naam komt van Cornelis Lely, de ingenieur van de Afsluitdijk.'],
+['¿Cuál es la capital de Overijssel','Zwolle, aunque Enschede tiene más habitantes.','Zwolle, ook al heeft Enschede meer inwoners.'],
+['¿En qué ciudad francesa pintó Van Gogh sus Girasoles','En Arlés, en 1888, para decorar la habitación de su amigo Gauguin en la “Casa Amarilla”.','In Arles, in 1888, om de kamer van zijn vriend Gauguin in het “Gele Huis” te versieren.'],
+['¿En qué palacio vive el rey','La familia real vive en Huis ten Bosch (La Haya). Noordeinde es el palacio donde trabaja el rey, y el Palacio Real de Ámsterdam se usa para recepciones.','Het koninklijk gezin woont in Huis ten Bosch (Den Haag). Noordeinde is het werkpaleis; het Paleis op de Dam is voor ontvangsten.'],
+['¿Quién es ahora el seleccionador de Países Bajos','Xavi Hernández fue nombrado en agosto de 2026 en lugar de Ronald Koeman, con contrato hasta el Mundial de 2030. Es el primer seleccionador extranjero desde el austriaco Ernst Happel (1978).','Xavi Hernández volgde in augustus 2026 Ronald Koeman op, met een contract tot het WK van 2030. De eerste buitenlandse bondscoach sinds de Oostenrijker Ernst Happel (1978).'],
+['¿Qué película neerlandesa ganó el Óscar','“Karakter” ganó en 1998. Países Bajos tiene tres Óscar a mejor película extranjera: “De Aanslag” (1987), “Antonia” (1996) y “Karakter” (1998).','“Karakter” won in 1998. Nederland heeft drie Oscars voor beste buitenlandse film: De Aanslag (1987), Antonia (1996) en Karakter (1998).'],
+['¿Qué científico neerlandés descubrió Titán','Christiaan Huygens la descubrió en 1655 con un telescopio construido por él mismo. También inventó el reloj de péndulo.','Christiaan Huygens ontdekte Titan in 1655 met een zelfgebouwde telescoop. Hij vond ook de slingerklok uit.'],
+['¿Cuál es el pico más alto de España','El Teide (3.715 m), en Tenerife. El más alto de la península es el Mulhacén (3.479 m), en Sierra Nevada.','De Teide (3715 m) op Tenerife. De hoogste berg op het vasteland is de Mulhacén (3479 m).'],
+['¿Cuál es el río más largo que discurre entero por España','El Ebro. El Tajo es más largo, pero termina en Portugal (en Lisboa).','De Ebro. De Taag is langer, maar eindigt in Portugal (Lissabon).'],
+['¿Qué país tiene más husos horarios','Francia, con 12, gracias a sus territorios repartidos por todo el mundo (Polinesia, Guayana, Reunión…). Rusia tiene 11.','Frankrijk, met 12, dankzij gebieden over de hele wereld (Polynesië, Guyana, Réunion…). Rusland heeft er 11.'],
+['¿Qué planeta tiene más lunas conocidas','Saturno: en 2025 tenía 274 lunas confirmadas, muchas más que Júpiter (95).','Saturnus: in 2025 waren er 274 manen bevestigd, veel meer dan bij Jupiter (95).'],
+['¿Cuál es el lago más grande de África','El lago Victoria, entre Uganda, Kenia y Tanzania. De él nace el Nilo Blanco.','Het Victoriameer, tussen Oeganda, Kenia en Tanzania. Daar begint de Witte Nijl.'],
+['¿Cuántos corazones tiene un pulpo','Tres: dos bombean sangre a las branquias y uno al resto del cuerpo. ¡Y su sangre es azul!','Drie: twee pompen bloed naar de kieuwen en één naar de rest van het lichaam. En zijn bloed is blauw!'],
+['¿Qué gas es el más abundante en el aire','El nitrógeno, un 78 % del aire. El oxígeno es solo un 21 %.','Stikstof: 78 % van de lucht. Zuurstof is maar 21 %.'],
+['¿Cuál es la capital de Nueva Zelanda','Wellington. La ciudad más grande es Auckland, pero no es la capital.','Wellington. Auckland is groter, maar niet de hoofdstad.'],
+['¿Cuál es la capital de Turquía','Ankara. Estambul es la ciudad más grande, pero Atatürk eligió Ankara como capital en 1923.','Ankara. Istanbul is de grootste stad, maar Atatürk koos in 1923 voor Ankara.'],
+['¿Cuál es la capital de Suiza','Berna. Curiosamente, Suiza no tiene capital oficial: Berna es la “ciudad federal”, donde están el gobierno y el parlamento.','Bern. Officieel heeft Zwitserland geen hoofdstad: Bern is de “bondsstad” met regering en parlement.'],
+['¿Qué elemento químico tiene el símbolo K','El potasio. La K viene de “Kalium”, su nombre en latín (y en neerlandés).','Kalium: vandaar de K.'],
+['¿Qué país tiene más islas del mundo','Suecia tiene unas 267.000 islas, la mayoría pequeñas y sin habitantes.','Zweden heeft zo’n 267.000 eilanden, de meeste klein en onbewoond.'],
+['¿Cuál es el río más largo de Europa','El Volga (unos 3.500 km), en Rusia, que desemboca en el mar Caspio. El Danubio, segundo, mide unos 2.850 km.','De Wolga (zo’n 3500 km), in Rusland, mondt uit in de Kaspische Zee. De Donau (tweede) is zo’n 2850 km.'],
+['¿Qué reina abdicó en 2013','Beatrix abdicó el 30 de abril de 2013 tras 33 años de reinado, y su hijo Guillermo Alejandro se convirtió en rey.','Beatrix deed op 30 april 2013 afstand na 33 jaar; haar zoon Willem-Alexander werd koning.'],
+['¿De qué país es la reina Máxima','Máxima Zorreguieta nació en Buenos Aires en 1971.','Máxima Zorreguieta is in 1971 geboren in Buenos Aires.'],
+['¿Cuántos jugadores por equipo hay en el campo en hockey','Once, contando al portero, igual que en el fútbol.','Elf, inclusief de keeper, net als bij voetbal.'],
+['¿Qué día salen los niños con farolillos por San Martín','El 11 de noviembre, día de San Martín: los niños van de puerta en puerta con farolillos, cantan una canción y reciben caramelos.','Op 11 november, Sint-Maarten: kinderen gaan met lampionnen langs de deuren, zingen een liedje en krijgen snoep.'],
+// ortografía
+['¿Cómo se escribe correctamente en neerlandés? 🥞','Desde 1995 se escribe “pannenkoek”, con n, porque “pan” tiene el plural “pannen”. Antes se escribía “pannekoek”.','Sinds 1995 “pannenkoek”, met n, omdat het meervoud van “pan” “pannen” is. Vroeger: pannekoek.'],
+['¿Cómo se escribe correctamente en neerlandés? 💡','Ideeën: la diéresis (trema) indica que empieza una sílaba nueva: i-dee-en.','Ideeën: het trema laat zien dat er een nieuwe lettergreep begint: i-dee-en.'],
+['¿Cómo se escribe correctamente en neerlandés? ⚡','Onmiddellijk: doble d y doble l (on-mid-del-lijk).','Onmiddellijk: dubbel d en dubbel l (on-mid-del-lijk).'],
+['¿Cómo se escribe correctamente en neerlandés? 🤩','Enthousiast: con “th” y “ou”, porque viene del griego “enthousiasmos”.','Enthousiast: met th en ou, van het Griekse “enthousiasmos”.'],
+['¿Cómo se escribe correctamente en neerlandés? 🍖','Barbecueën: lleva diéresis porque empieza una sílaba nueva (barbecue-en), igual que “ideeën”.','Barbecueën: trema omdat er een nieuwe lettergreep begint (barbecue-en).'],
+['¿Cómo se escribe correctamente en neerlandés? 🎓','Reünie (re-u-nie): sin la diéresis se leería “reu-nie”.','Reünie (re-u-nie): zonder trema zou je “reu-nie” lezen.'],
+['¿Cómo se escribe correctamente en neerlandés? 🚕','Chauffeur viene del francés: con “au” y doble f.','Chauffeur komt uit het Frans: met au en dubbel f.'],
+['¿Cómo se escribe correctamente en neerlandés? ☂️','Paraplu viene del francés “parapluie”, pero en neerlandés se quedó sin la “ie” final.','Paraplu komt van het Franse “parapluie”, maar zonder de “ie”.'],
+['¿Cómo se escribe correctamente en neerlandés? 🏨','Accommodatie: doble c y doble m. Es de las palabras que más se escriben mal.','Accommodatie: dubbel c en dubbel m. Een van de vaakst fout geschreven woorden.'],
+['¿Cómo se escribe correctamente en neerlandés? 🤔','Interessant: una sola r y doble s.','Interessant: één r en dubbel s.'],
+['¿Cómo se escribe correctamente en neerlandés? ☀️','Zonneschijn, sin n en medio: cuando la primera parte es algo único (el sol, la luna, la reina) no se añade la n. Por eso también es “Koninginnedag”.','Zonneschijn, zonder tussen-n: als het eerste deel uniek is (zon, maan, koningin) komt er geen n. Net als in Koninginnedag.'],
+['¿Cómo se escribe correctamente en neerlandés? 🥕','Ingrediënt: la diéresis separa la “i” de la “e” (in-gre-di-ent).','Ingrediënt: het trema scheidt de i en de e (in-gre-di-ent).'],
+['¿Qué forma es correcta en neerlandés? “Wat is er gisteren','“Gebeurd” es el participio (pasado) y termina en d, porque la raíz “gebeur” no acaba en ninguna letra de ’t kofschip. Truco: en pasado se dice “gebeurde”, con d.','“Gebeurd” is het voltooid deelwoord: eindigt op d, want “gebeur” eindigt niet op een letter uit ’t kofschip. Ezelsbruggetje: gebeurde → d.'],
+['¿Qué forma es correcta en neerlandés? “Hij','Con “hij” se pone la raíz + t: vind + t = “vindt”. Se pronuncia igual que “vind”, pero se escribe con dt.','Bij “hij” is het stam + t: vind + t = vindt. Klinkt hetzelfde als “vind”, maar met dt.'],
+// niños
+['¿Con qué anime de piratas colaboró Fortnite','En noviembre de 2026 Fortnite estrenó la minitemporada “Treasure Hunters” con Luffy, Zoro, Nami y compañía de One Piece.','In november 2026 kwam het mini-seizoen “Treasure Hunters” met Luffy, Zoro, Nami en de rest van One Piece.'],
+['¿Cómo se llamaba antes el videojuego EA Sports FC','Se llamaba FIFA. En 2023 EA dejó de pagar la licencia del nombre a la FIFA y lo cambió por EA Sports FC.','Het heette FIFA. In 2023 stopte EA met de licentie voor de naam en werd het EA Sports FC.'],
+['¿Qué juego de PS5 ganó el Juego del Año 2024','Astro Bot, del estudio Team Asobi de PlayStation, ganó el Juego del Año en The Game Awards 2024.','Astro Bot van Team Asobi won Game of the Year bij The Game Awards 2024.'],
+['¿Por qué Sinterklaas no iba este año en el barco de vapor','En el Sinterklaasjournaal 2026, Sinterklaas había venido antes y a escondidas a Países Bajos para escuchar en las chimeneas. Por eso los Pieten usaron sin querer un Gran Libro viejo y los regalos estaban mal.','In het Sinterklaasjournaal 2026 was Sint stiekem al eerder in Nederland om bij de schoorstenen te luisteren. Daardoor gebruikten de Pieten per ongeluk een oud Grote Boek.'],
+['¿Qué libro usaron los Pieten sin querer','Como Sinterklaas no estaba en el barco, los Pieten envolvieron los regalos con el Gran Libro viejo, el de los años anteriores: ¡eran regalos que Sinterklaas ya había dado!','Omdat Sint niet aan boord was, pakten de Pieten de cadeaus in met het oude Grote Boek van vorige jaren: cadeaus die Sint allang had gegeven.'],
+['¿Adónde se fue el barco de vapor con todos los regalos','Hoofdpiet decidió devolver los regalos equivocados, así que el barco zarpó con ellos rumbo a España. Luego tuvo que dar la vuelta y volvió justo a tiempo.','Hoofdpiet besloot de verkeerde pakjes terug te sturen, dus voer de stoomboot ermee naar Spanje. Daarna moest hij omkeren en kwam net op tijd terug.'],
+['Malle Pietje pregunta','Es la broma fija de Malle Pietje en el Sinterklaasjournaal: pregunta “Kan daar nog iets bij?” (¿cabe algo más ahí?), y cuando le contestas “Waarbij?” (¿dónde?), grita “DAARBIJ!” (¡AHÍ!).','De vaste grap van Malle Pietje in het Sinterklaasjournaal: “Kan daar nog iets bij?” – “Waarbij?” – “DAARBIJ!”'],
+['¿Quién le enseñó el camino a Texel al barco','En el Sinterklaasjournaal de 2025 se rompió la lámpara del faro de Texel y una foca guio al barco hasta el puerto de Oudeschild.','In 2025 was de lamp van de vuurtoren op Texel kapot; een zeehond wees de stoomboot de weg naar Oudeschild.'],
+['¿Qué es Tralalero Tralala','Es uno de los “brainrots italianos”, personajes absurdos hechos con inteligencia artificial que se hicieron virales en 2025: un tiburón con zapatillas de deporte.','Een van de “Italian brainrot”-figuren, met AI gemaakt en viraal in 2025: een haai met sneakers.'],
+// estimación
+['¿Cuántos huesos tiene una persona adulta','206. ¡Los bebés nacen con unos 300! Muchos se van uniendo al crecer.','206. Baby’s hebben er zo’n 300; veel groeien later aan elkaar.'],
+['¿En qué año se envió la primera tarjeta de Navidad','En 1843: Henry Cole, en Londres, encargó la primera tarjeta de Navidad comercial porque no tenía tiempo de escribir tantas cartas.','In 1843 liet Henry Cole in Londen de eerste kerstkaart drukken, omdat hij geen tijd had om alle brieven te schrijven.'],
+['¿Cuántos metros tiene un maratón','42.195 m. Esa distancia tan rara viene de los Juegos de Londres 1908: la carrera iba del castillo de Windsor hasta delante del palco real del estadio.','42.195 m. Die rare afstand komt van de Spelen van Londen 1908: van Windsor Castle tot voor de koninklijke loge.'],
+['¿Cuántos molinos hay en Kinderdijk','19 molinos de 1738-1740, Patrimonio de la Humanidad de la UNESCO desde 1997.','19 molens uit 1738-1740, sinds 1997 UNESCO-werelderfgoed.'],
+['¿Cuánto mide el Everest','8.849 m: es la medición oficial de China y Nepal de 2020.','8849 m: de officiële meting van China en Nepal uit 2020.']
+];
+const all=[].concat(C.q,C.qk,C.e);let n=0;
+X.forEach(([p,es,nl])=>{all.forEach(q=>{if(typeof q[1]==='string'&&q[1].startsWith(p)){q.x=[nl,es];n++}})});
+C.xCount=n;})();
+
 if(typeof module!=='undefined')module.exports=KerstEngine;
 </script>
 <script>
@@ -1142,7 +1259,7 @@ pickGift:'Kies een cadeau!',pickVictim:'Van wie steel / ruil je?',youVoted:'Jouw
 mine:'Dit is jouw feitje! 😄',mineS:'Houd je pokerface… de anderen raden nu.',red:'Wacht…',redS:'Tik pas als het groen wordt',green:'TIK!',early:'Te vroeg!',
 tapNow:'TIK!',taps:'tikken',fin:'Finish!',draw:'Teken',drawing:'tekent…',
 real:'Juiste antwoord',itwas:'Het was…',most:'Meeste stemmen',fooled:'heeft {n} mensen beetgenomen',nobody:'Niemand',exact:'Precies goed!',drawer:'Tekenaar',
-podium:'Tussenstand',mvp:'Ster van dit spel',pts:'pnt',you:'jij',noAns:'Geen antwoord',roundPts:'Jouw punten dit spel',
+podium:'Tussenstand',mvp:'Ster van dit spel',pts:'pnt',you:'jij',noAns:'Geen antwoord',why:'Waarom?',roundPts:'Jouw punten dit spel',
 reconnect:'Verbinding herstellen…',pmExit:'Uit het spel stappen',pmClose:'Sluiten',dpT:'JIJ MAG TEKENEN!',dpS:'Kies wat je wilt tekenen',dpWho:'{n} gaat tekenen',dpWait:'Even wachten, er wordt gekozen wat er getekend wordt…',dpGo:'Maak je klaar!',waitHost:'Wachten op de tablet van de spelleider…',listen:'🎧 Luister goed…',listenS:'Zodra het nummer speelt, kun je antwoorden!',hostL:'🎛️ Ik ben de spelleider',pinT:'Spelleider',pinS:'Vul de pincode in',pinBad:'Verkeerde pincode',enterB:'Naar binnen',howB:'📖 Zo werkt het & prijzen',close:'Sluiten',prize:'Prijs',allGift:'🎁 En voor alle anderen: een troostprijs!',
 sl:[{t:'Welkom bij Kerstspel 2026!',s:'Vanavond spelen we samen met onze telefoon 🎄'},{t:'Zo werkt het',b:[['🔔','Je telefoon gaat onverwacht af tijdens het diner'],['✋','Tik op “Ik ben klaar!” en lees de regels'],['⚡','Snel antwoorden = meer punten'],['🏆','Aan het eind: de grote finale!']]},{t:'De spellen'},{t:'Extra’s',b:[['🎁','Cadeaus bij goede antwoorden: punten, stelen, steenkool…'],['⚖️','Wie achterstaat krijgt betere cadeaus'],['👶','Kinderen krijgen extra punten'],['x2','Soms telt een spel dubbel of driedubbel!'],['🤫','De stand kan geheim blijven tot het eind']]},{t:'De prijzen'},{t:'Laten we spelen!',s:'Houd je telefoon dichtbij, met geluid aan 🔊',x:'Vrolijk kerstfeest! 🎄'}],readyB:'✋ Ik ben klaar!',readyOk:'Je bent klaar!',readyWait:'Wachten tot de spelleider het spel start…',readyL:'Klaar',pause:'Pauze',pauseS:'De spelleider heeft het spel even stilgezet ☕',resume:'▶ Verder spelen',
 x2:'DUBBELE PUNTEN!',x3:'DRIEDUBBELE PUNTEN!',
@@ -1177,7 +1294,7 @@ pickGift:'¡Elige un regalo!',pickVictim:'¿A quién robas / cambias?',youVoted:
 mine:'¡Este dato es tuyo! 😄',mineS:'Pon cara de póker… los demás están adivinando.',red:'Espera…',redS:'Toca solo cuando se ponga verde',green:'¡TOCA!',early:'¡Demasiado pronto!',
 tapNow:'¡TOCA!',taps:'toques',fin:'¡Meta!',draw:'Dibuja',drawing:'está dibujando…',
 real:'Respuesta correcta',itwas:'Era de…',most:'Más votados',fooled:'ha engañado a {n}',nobody:'Nadie',exact:'¡Exacto!',drawer:'Dibujante',
-podium:'Clasificación',mvp:'Estrella de esta ronda',pts:'pts',you:'tú',noAns:'Sin respuesta',roundPts:'Tus puntos en este juego',
+podium:'Clasificación',mvp:'Estrella de esta ronda',pts:'pts',you:'tú',noAns:'Sin respuesta',why:'¿Por qué?',roundPts:'Tus puntos en este juego',
 reconnect:'Reconectando…',pmExit:'Salir del juego',pmClose:'Cerrar',dpT:'¡TE TOCA DIBUJAR!',dpS:'Elige cuál de las dos opciones quieres dibujar',dpWho:'Le toca dibujar a {n}',dpWait:'Está eligiendo qué va a dibujar…',dpGo:'¡Preparados!',waitHost:'Esperando a la tablet del organizador…',listen:'🎧 Escucha bien…',listenS:'¡En cuanto suene la canción podrás responder!',hostL:'🎛️ Soy el organizador',pinT:'Organizador',pinS:'Escribe el PIN',pinBad:'PIN incorrecto',enterB:'Entrar',howB:'📖 Cómo se juega y premios',close:'Cerrar',prize:'Premio',allGift:'🎁 Y para el resto: ¡premio de consolación!',
 sl:[{t:'¡Bienvenidos al Kerstspel 2026!',s:'Esta noche jugamos todos juntos con el móvil 🎄'},{t:'Cómo funciona',b:[['🔔','El móvil sonará por sorpresa durante la cena'],['✋','Pulsa “¡Estoy listo!” y lee las reglas'],['⚡','Responde rápido = más puntos'],['🏆','Al final: ¡la gran final!']]},{t:'Los juegos'},{t:'Extras',b:[['🎁','Regalos al acertar: puntos, robar, carbón…'],['⚖️','Quien va por detrás recibe mejores regalos'],['👶','Los niños tienen puntos extra'],['x2','¡Algunos juegos valen doble o triple!'],['🤫','La clasificación puede ser secreta hasta el final']]},{t:'Los premios'},{t:'¡A jugar!',s:'Ten el móvil cerca y con sonido 🔊',x:'¡Feliz Navidad! 🎄'}],readyB:'✋ ¡Estoy listo!',readyOk:'¡Estás listo!',readyWait:'Esperando a que el organizador empiece el juego…',readyL:'Listos',pause:'Pausa',pauseS:'El organizador ha parado el juego un momento ☕',resume:'▶ Reanudar',
 x2:'¡PUNTOS DOBLES!',x3:'¡PUNTOS TRIPLES!',
@@ -1511,7 +1628,7 @@ function makeApp(root,o){
     return `<div class="scroll" style="display:flex"><div class="show">${top}<div class="st">${esc(S2.t)}</div>${S2.s?`<div class="ss">${esc(S2.s)}</div>`:''}${b}${S2.x?`<div class="st" style="font-size:28px;margin-top:10px">${esc(S2.x)}</div>`:''}<div class="sdots">${t.sl.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>${local?`<div style="display:flex;gap:8px;margin-top:6px"><button class="btn ghost sm" data-a="slp">◀</button><button class="btn gold sm" data-a="howc">${t.close}</button><button class="btn ghost sm" data-a="sln">▶</button></div>`:''}</div></div>`}
   function scrPlay(s){const y=s.ty,qc=c=>`${s.aud==='k'?`<div class="c" style="display:flex;margin-bottom:6px"><span class="chip">${t.kidQ}</span></div>`:''}${s.pic?`<div class="qc qpic ${c||''}"><img src="${esc(s.pic)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<i class=qalt>📷 …</i>'"><span>${esc(s.q[li()])}</span><small class="qcr">Foto: Wikimedia Commons</small></div>`:`<div class="qc ${c||''}">${esc(s.q[li()])}</div>`}`;
     if(y==='q'){
-      if(SP)return hud(s)+qc()+`<div class="tiles">${s.opt.map((op,k)=>qtile(k,esc(op[li()]),0,k===s.ok)).join('')}</div>${waitN()}`;
+      if(SP)return hud(s)+qc()+`<div class="tiles">${s.opt.map((op,k)=>qtile(k,esc(op[li()]),0,k===s.ok)).join('')}</div>${xpl(s.x,'hx')}${waitN()}`;
       if(s.my)return ansQ(s);
       if(A.sent===s.qid)return hud(s)+qc()+waitN();
       return hud(s)+qc()+`<div class="tiles">${s.opt.map((op,k)=>qtile(k,esc(op[li()]),1)).join('')}</div>`}
@@ -1534,7 +1651,7 @@ function makeApp(root,o){
       if(s.my||A.sent===s.qid){const v=s.my?s.my.v:A.sentV;return hud(s)+note+`<div class="card voted" style="padding:16px">${av(v,90)}<div class="sub">${t.youVoted}</div><div class="h2">${esc(v)}</div></div>${waitN()}`}
       return hud(s)+`<div class="scroll">${note}${pgrid(N().filter(n=>n!==A.me),1)}</div>`}
     if(y==='e'){const u=s.u?s.u[li()]:'';
-      if(SP)return hud(s)+qc()+`<div class="card voted"><div class="sub">${t.h.answer}</div><div class="big">${fmt(s.a)} <span style="font-size:22px">${esc(u)}</span></div></div>${waitN()}`;
+      if(SP)return hud(s)+qc()+`<div class="card voted"><div class="sub">${t.h.answer}</div><div class="big">${fmt(s.a)} <span style="font-size:22px">${esc(u)}</span></div></div>${xpl(s.x,'hx')}${waitN()}`;
       if(s.my||A.sent===s.qid)return hud(s)+qc('sm')+`<div class="card voted"><div class="sub">${t.yourAns}</div><div class="big">${fmt(s.my?s.my.v:+A.num)}</div><div class="sub">${esc(u)}</div></div>${waitN()}`;
       return hud(s)+`<div class="qc sm" style="margin-bottom:0">${esc(s.q[li()])}</div><div class="numd"><b data-num>${A.num?fmt(+A.num):'0'}</b><span>${esc(u)}</span></div><div class="kp">${['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>`<button class="k ${k==='✓'?'ok':''}" data-a="key" data-v="${k}">${k}</button>`).join('')}</div>`}
     if(y==='r'){const n=nowS(),h=hud(s,1);
@@ -1573,6 +1690,7 @@ function makeApp(root,o){
     return `<div class="rev"><div class="rvb rv-${k}">${GIC[k]}</div><div><div class="h2">${t.gift[k]}</div>${line?`<div class="sub" style="color:#fff">${esc(line)}</div>`:''}</div></div>`}
 
   /* ---------- resultados / clasificación / final ---------- */
+  function xpl(x,cls){return x&&x[li()]?`<div class="xpl ${cls||''}"><b>💡 ${t.why}</b><span>${esc(x[li()])}</span></div>`:''}
   function scrResult(s){const r=s.res||{},y=s.ty,mp=A.me&&r.pts?r.pts[A.me]:undefined;let h='';
     h+=`<div class="rtop">${icon(y,34)}<div class="qn" style="text-align:left">${s.i+1} / ${s.n} ${r.mult>1?`<span class="mb">x${r.mult}</span>`:''}<b>${esc(GN(y))}</b></div></div>`;
     if(!SP)h+=`<div class="mypts ${mp>0?'pos':''}">${mp>0?'+'+fmt(mp)+' <small>'+t.pts+'</small>':mp===undefined&&y!=='t'?'<small style="font-size:20px">'+t.noAns+'</small>':'+0 <small>'+t.pts+'</small>'}${hid(s)?'':`<span>#${rankOf(s,A.me)}</span>`}</div>`;
@@ -1582,12 +1700,12 @@ function makeApp(root,o){
     let b='';
     if(y==='q'||y==='m'){const tot=Math.max(1,r.c.reduce((a,c)=>a+c,0));
       b+=`<div class="qc sm">${esc(s.q[li()])}</div>`+s.opt.map((op,k)=>`<div class="ob ${k===r.ok?'ok':''}"><div class="fill" style="width:${r.c[k]/tot*100}%"></div><span class="sq" style="background:${TC[k]}"><svg viewBox="0 0 100 100">${SH[k]}</svg></span><span class="tx">${esc(op[li()])}</span><b>${r.c[k]}</b>${k===r.ok?'✅':''}</div>`).join('');
-      if(kb.length)b+=`<div class="sec">${t.kidB}</div>${ch(kb,'ok')}`;
+      b+=xpl(r.x);if(kb.length)b+=`<div class="sec">${t.kidB}</div>${ch(kb,'ok')}`;
       if(r.gifts&&r.gifts.length)b+=`<div class="sec">🎁</div>`+r.gifts.map(([n,k,x,v])=>`<div class="ev">${av(n,28)}<span class="e">${GIC[k]}</span><span>${esc(n)}: ${esc(t.gift[k])}${v?' → '+esc(v):''}</span></div>`).join('')}
     if(y==='p'){const ent=Object.entries(r.c||{}).sort((a,b2)=>b2[1]-a[1]),mx=ent.length?ent[0][1]:1;
       b+=`<div class="qc sm">${esc(s.q[li()])}</div><div class="sec c">👑 ${t.most}</div><div class="winr">${r.w.length?r.w.map((n,i)=>`<div style="animation-delay:${i*.15}s">${av(n,96,'crown')}<span>${esc(n)}</span></div>`).join(''):`<span class="sub">${t.nobody}</span>`}</div>`+ent.map(([n,c])=>`<div class="ob"><div class="fill" style="width:${c/mx*100}%"></div>${av(n,28)}<span class="tx">${esc(n)}</span><b>${c}</b></div>`).join('')}
     if(y==='f'){b+=`<div class="sec c">${t.itwas}</div><div class="winr"><div>${av(r.au,110,'crown')}<span class="h2">${esc(r.au)}</span></div></div><div class="note">“${esc(s.txt[L])}”</div>${ch(r.ok,'ok')}<div class="sub c" style="display:flex">${r.fooled?'😈 '+esc(r.au)+' '+t.fooled.replace('{n}',r.fooled):''}</div>`}
-    if(y==='e'){const u=r.u?r.u[li()]:'';b+=`<div class="qc sm">${esc(s.q[li()])}</div><div class="sub c" style="display:flex">${t.real}</div><div class="big">${fmt(r.a)} <span style="font-size:22px">${esc(u)}</span></div>`+rowsN(r.o,x=>x[2]===0?t.exact:fmt(x[1])+' (±'+fmt(x[2])+')')}
+    if(y==='e'){const u=r.u?r.u[li()]:'';b+=`<div class="qc sm">${esc(s.q[li()])}</div><div class="sub c" style="display:flex">${t.real}</div><div class="big">${fmt(r.a)} <span style="font-size:22px">${esc(u)}</span></div>`+xpl(r.x)+rowsN(r.o,x=>x[2]===0?t.exact:fmt(x[1])+' (±'+fmt(x[2])+')')}
     if(y==='r'){b+=rowsN(r.o,x=>x[1]+' ms')+(r.bad.length?`<div class="sec">🙈 ${t.early}</div>${ch(r.bad)}`:'')}
     if(y==='t'){b+=rowsN(r.o,x=>x[1]+' '+t.taps)}
     if(y==='d'){const w=C.d[r.w];b+=`<div class="big">${w[2]} ${esc(w[li()])}</div><div class="cvw" style="max-width:220px"><img src="${r.img||BLANK}" alt=""></div>${ch(r.ok,'ok')}<div class="ev" style="justify-content:center;border:0">✏️ ${t.drawer}: ${av(r.dr,28)} <b>${esc(r.dr)}</b> ${r.pts[r.dr]?'+'+fmt(r.pts[r.dr]):''}</div>`}
@@ -1620,10 +1738,12 @@ function makeApp(root,o){
     if(m==='wait')return `<div class="intro"><div class="bell" style="width:90px;height:90px">${BELL}</div><div class="h1">${t.h.mode.wait}</div><div class="sub" data-next></div><div class="scroll" style="width:100%;max-width:560px;margin-top:10px">${board(s,99)}</div></div>`;
     return {alarm:scrAlarm,intro:scrIntro,play:scrPlay,result:scrResult,podium:scrPodium,final:scrFinal}[m](s)}
   function sideKey(){const s=A.S;return JSON.stringify([window.SPOT&&!DEMO?SPOT.st.ver:0,s.fph,s.armed,s.slide,s.m,s.paused?1:0,s.mult,s.hide,s.auto,s.ty,s.i,s.n,L,A.cf,s.sc,s.pl,s.on,s.f.length,(s.ready||[]).length,(s.hist||[]).map(h=>h.id)])}
-  function hostBar(s){const H=t.h;return `${logo()}<span class="hst">${H.title}</span><div class="st">${s.paused?`<span class="hst blue">⏸ ${t.pause}</span>`:''}<span class="hst ${s.m==='play'?'red':''}">${H.mode[s.m]||s.m}${s.ty&&['alarm','intro','play','result','podium'].includes(s.m)?' · '+esc(GN(s.ty))+(s.i>=0?` ${s.i+1}/${s.n}`:''):''}</span>${s.mult>1?`<span class="hst gold">x${s.mult}</span>`:''}${s.hide?'<span class="hst">🤫</span>':''}<span class="hst">👥 ${s.on.filter(n=>PL[n]).length}/${N().length}</span><button class="chip" data-a="qr">📷 QR</button>${langB()}${DEMO?'':`<button class="chip" data-a="logout">${t.h.logout}</button>`}</div>`}
+  function hostBar(s){const H=t.h;return `${logo()}<span class="hst">${H.title}</span><div class="st">${s.paused?`<span class="hst blue">⏸ ${t.pause}</span>`:''}<span class="hst ${s.m==='play'?'red':''}">${H.mode[s.m]||s.m}${s.ty&&['alarm','intro','play','result','podium'].includes(s.m)?' · '+esc(GN(s.ty))+(s.i>=0?` ${s.i+1}/${s.n}`:''):''}</span>${s.mult>1?`<span class="hst gold">x${s.mult}</span>`:''}${s.hide?'<span class="hst">🤫</span>':''}<span class="hst">👥 ${s.on.filter(n=>PL[n]).length}/${N().length}</span><button class="chip" data-a="qr">📷<span class="cl"> QR</span></button>${langB()}${DEMO?'':`<button class="chip" data-a="logout">🚪<span class="cl"> ${t.h.logout.replace(/^🚪\s*/,'')}</span></button>`}</div>`}
   function hostSide(s){const H=t.h,b=(v,label,cls,x)=>`<button class="btn ${cls||'ghost'}" data-a="h" data-v="${v}" ${x!=null?`data-x="${esc(x)}"`:''}>${label}</button>`;
     const nf=s.f.filter(n=>PL[n]).length,canL=['lobby','wait','podium'].includes(s.m);
     let h=s.m==='show'?`<div class="hsec"><div class="hgrid2">${b('slide',H.prev,'ghost',-1)}${b('slide',H.nxt,'gold',1)}</div><div style="margin-top:8px">${b('endshow',H.endshow,'ghost w')}</div></div>`:'';
+    if((s.ty==='q'||s.ty==='e')&&s.m==='play'&&s.ok!=null||s.ty==='e'&&s.m==='play'&&s.a!=null){const an=s.ty==='q'?(s.opt&&s.opt[s.ok]?s.opt[s.ok][li()]:''):fmt(s.a)+' '+(s.u?s.u[li()]:'');A.hx={i:s.i,ty:s.ty,q:s.q?s.q[li()]:'',an,x:s.x}}
+    if(A.hx&&A.hx.i===s.i&&A.hx.ty===s.ty&&(s.m==='play'||s.m==='result')){const X=A.hx;h+=`<div class="hsec hans"><div class="hq">${esc(X.q)}</div><div class="ha">✅ ${esc(X.an)}</div>${X.x&&X.x[li()]?`<div class="hw"><b>💡 ${t.why}</b> ${esc(X.x[li()])}</div>`:''}</div>`}
     h+=s.m==='final'&&(s.fph||0)<4?`<div class="hsec">${b('fnext',t.fn[s.fph||0],'gold bigp readyb')}</div>`:'';
     h+=(s.m==='play'&&s.ty==='m'&&!s.armed)?`<div class="hsec">${b('go',t.h.armB,'green bigp readyb')}</div>`:'';
     h+=(s.m==='intro'||s.m==='alarm')?`<div class="hsec">${b('go',H.go+'<br><small style="font-size:13px">'+H.goS.replace('{r}',(s.ready||[]).length).replace('{n}',N().length)+'</small>','green bigp readyb')}</div>`:'';
@@ -1640,7 +1760,7 @@ function makeApp(root,o){
     const hs=(s.hist||[]).slice().reverse();
     h+=`<div class="hsec"><h5><span>${H.undo}</span></h5><div class="sub" style="font-size:12.5px;margin-bottom:8px">${H.undoS}</div>${hs.length?hs.slice(0,14).map((x,j)=>`<div class="hist ${j&&hs[j-1].gid!==x.gid?'g1':''}">${icon(x.ty,26)}<span class="nm">${esc(GN(x.ty))} · ${H.round} ${x.i+1}/${x.n}${x.i===0?` <span class="sub" style="font-size:12px">(${H.whole})</span>`:''}</span><span class="sub" style="font-size:12px">${new Date(x.t).toLocaleTimeString(L==='es'?'es-ES':'nl-NL',{hour:'2-digit',minute:'2-digit'})}</span><button class="${A.cf==='undo:'+x.id?'cf':''}" data-a="cf" data-v="undo:${x.id}">${A.cf==='undo:'+x.id?'❓':'↩'}</button></div>`).join(''):`<div class="sub">${H.noHist}</div>`}</div>`;
     h+=`<div class="hsec"><button class="btn ghost w sm" data-a="cf" data-v="reset">${A.cf==='reset'?H.sure:H.reset}</button><div style="margin-top:8px"><button class="btn ghost w sm" data-a="cf" data-v="wipe">${A.cf==='wipe'?H.sure:H.wipe}</button></div></div>`;
-    return h}
+    return h+`<div class="hver">versión 1-dic · 18:00</div>`}
   let QRL=0;
   function fillQR(){root.querySelectorAll('[data-qr]').forEach(el=>{if(el.dataset.done)return;
     if(window.qrcode){try{const q=qrcode(0,'M');q.addData(joinUrl());q.make();let svg=q.createSvgTag(8,2);const w=(svg.match(/width="(\d+)/)||[])[1];svg=svg.replace(/width="\d+px" height="\d+px"/,'').replace('<svg ','<svg viewBox="0 0 '+w+' '+w+'" ');el.innerHTML=svg;el.dataset.done=1}catch(e){el.textContent=joinUrl();el.dataset.done=1}}
