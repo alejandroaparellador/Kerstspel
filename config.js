@@ -1,12 +1,14 @@
 // Configuración de Kerstspel.
-// Pega aquí los datos de tu proyecto de Firebase (ver GUIA.txt, paso 1).
+// Datos del proyecto Firebase "kerstspel-949c4" (ya rellenados).
 window.KCFG={
   firebase:{
-    apiKey:"PEGA_AQUI",
-    authDomain:"PEGA_AQUI",
-    databaseURL:"PEGA_AQUI",
-    projectId:"PEGA_AQUI",
-    appId:"PEGA_AQUI"
+    apiKey:"AIzaSyAMVgsOI_SumZT5rj8HCoR-KmCZwNy0R-E",
+    authDomain:"kerstspel-949c4.firebaseapp.com",
+    databaseURL:"https://kerstspel-949c4-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId:"kerstspel-949c4",
+    storageBucket:"kerstspel-949c4.firebasestorage.app",
+    messagingSenderId:"1043776261381",
+    appId:"1:1043776261381:web:f6ff094c04089f68563b6c"
   },
   vapid:"BJogYKzry14W4q4AoTWqxBUDzTQOzdu-pdFZrGzv-jEhLYXM-PavHfeYsYhm15G0-w87LgCtmWG7p_z9khwd-Pw",   // clave pública de las alarmas (no la cambies)
   room:"kerst"
