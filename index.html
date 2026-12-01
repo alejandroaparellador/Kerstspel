@@ -430,6 +430,9 @@ textarea{font:inherit;-webkit-user-select:text;user-select:text}
 .hmain .fpl .av{width:clamp(44px,12cqh,88px)!important;height:clamp(44px,12cqh,88px)!important}
 .hmain .fpl .nm{font-size:clamp(14px,4cqh,22px)}
 .hmain .fpl .med{font-size:clamp(22px,6cqh,40px)}
+.pausev.qrv{position:fixed!important;inset:0!important;z-index:90;background:rgba(5,10,28,.94);gap:14px;padding:16px;text-align:center}
+.pausev.qrv .url{font-size:clamp(14px,3.6vw,22px);word-break:break-all}
+.hmain .qrbox{width:min(250px,56cqh);height:min(250px,56cqh);padding:10px}
 .hmain{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:16px 18px}
 .hside{min-height:0;overflow-y:auto;background:rgba(6,12,36,.75);border-left:1px solid var(--line);padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 20px)}
 .hsec{margin-bottom:16px}
@@ -1406,7 +1409,7 @@ function makeApp(root,o){
     if(s&&s.paused&&!pv){pv=document.createElement('div');pv.className='pausev pz';pv.innerHTML=`<div class="pi">⏸</div><div class="h1">${t.pause}</div><div class="sub">${t.pauseS}</div>${HOST?`<button class="btn green" style="margin-top:10px" data-a="h" data-v="pause">${t.resume}</button>`:''}`;OV.appendChild(pv)}
     else if(!(s&&s.paused)&&pv)pv.remove();
     let qv=OV.querySelector(':scope>.pausev.qrv');
-    if(HOST&&A.qr&&!qv){qv=document.createElement('div');qv.className='pausev qrv';qv.dataset.a='qr';qv.innerHTML=`<div class="qrbox" data-qr style="width:min(60vh,420px);height:min(60vh,420px)"></div><div class="url">${esc(joinUrl())}</div><div class="sub">${t.h.join}</div>`;OV.appendChild(qv)}
+    if(HOST&&A.qr&&!qv){qv=document.createElement('div');qv.className='pausev qrv';qv.dataset.a='qr';qv.innerHTML=`<div class="qrbox" data-qr style="width:min(82vw,62vh,460px);height:min(82vw,62vh,460px)"></div><div class="url">${esc(joinUrl())}</div><div class="sub">${t.h.join}</div>`;OV.appendChild(qv)}
     else if(!(HOST&&A.qr)&&qv)qv.remove()}
   function key(){
     const s=A.S;
