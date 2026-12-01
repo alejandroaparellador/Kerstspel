@@ -1597,8 +1597,8 @@ function HostFB(saved){
     if(Object.keys(u).length)ROOT.update(u);
     if(local){const p=E.pub('@host');p.t=Date.now();local(p)}}
   function takeOver(){const d=document.createElement('div');d.className='fbtake';
-    d.innerHTML=`<div class="card"><div style="font-size:54px">🎛️</div><div class="h2">${L==='es'?'Otra tablet controla ahora el juego':'Een ander apparaat bestuurt nu het spel'}</div><button class="btn gold w">${L==='es'?'Tomar el control aquí':'Hier de controle nemen'}</button></div>`;
-    d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
+    d.innerHTML=`<div class="card"><div style="font-size:54px">🎛️</div><div class="h2">${L==='es'?'Otra tablet controla ahora el juego':'Een ander apparaat bestuurt nu het spel'}</div><button class="btn gold w" data-x="take">${L==='es'?'Tomar el control aquí':'Hier de controle nemen'}</button><button class="btn ghost w" data-x="out">🚪 ${L==='es'?'Salir del modo organizador':'Stoppen als spelleider'}</button></div>`;
+    d.querySelector('[data-x=take]').onclick=()=>location.reload();d.querySelector('[data-x=out]').onclick=()=>{LS.set('hostpin',null);location.href='/?lang='+L};document.body.appendChild(d)}
   let lastS='';
   setInterval(()=>{if(passive)return;try{E.tick()}catch(e){console.error(e)}pubAll()},250);
   setInterval(()=>{if(passive)return;ROOT.child('meta').update({hb:TS(),off:SOFF});const s=JSON.stringify(E.S());if(s!==lastS){lastS=s;ROOT.child('state').set(s)}},3000);
