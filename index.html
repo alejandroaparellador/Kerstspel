@@ -1306,7 +1306,7 @@ S('Shake It Off','Taylor Swift',[["Happy", "Pharrell Williams"], ["Can’t Stop 
 S('Y Que Fue?','Don Miguelo',[["Ay Vamos", "J Balvin"], ["Hasta Abajo", "Don Omar"], ["Dura", "Daddy Yankee"]],1,29)
 ];})();
 
-KerstEngine.VER='9-dic-z2';
+KerstEngine.VER='9-dic-z3';
 if(typeof module!=='undefined')module.exports=KerstEngine;
 </script>
 <script>
@@ -1582,7 +1582,7 @@ function makeApp(root,o){
   const joinUrl=()=>DEMO?'https://tu-fiesta.trycloudflare.com':location.origin+'/';
   function nextView(){if(DEMO){if(o.plat==='ios'&&!A.wizD)return 'wiz';if(o.plat&&A.push!=='on'&&!A.askD)return 'ask';return ''}if(isIOS&&!standalone()&&!LS.get('wiz'))return 'wiz';if(pushOK()&&Notification.permission==='default'&&A.push!=='on'&&!LS.get('asked'))return 'ask';return ''}
 
-  function spSync(s){const mus=s.ty==='m'&&s.mk==='sp'&&(s.m==='play'||s.m==='result'),cdn=s.m==='play'&&!s.armed&&nowS()<s.cd-3200;
+  function spSync(s){const mus=s.ty==='m'&&s.mk==='sp'&&(s.m==='play'||s.m==='result'),cdn=s.m==='play'&&!s.armed&&nowS()<s.cd-4200;
     if(s.m==='play'&&s.ty==='m'&&s.mk==='sp'&&!s.armed&&!cdn&&A.spq!==s.qid&&!s.paused){A.spq=s.qid;SPOT.play(s.mi,Date.now()+Math.max(0,s.cd-nowS())).then(ok=>{if(ok&&A.S&&A.S.qid===s.qid&&A.S.m==='play'&&!A.S.armed)net.act({n:'',k:o.pin,t:'h',v:'go'})})}
     if(SPOT.st.playing&&(!mus||s.paused||cdn)){SPOT.pause();A.spPausedBy=s.paused&&mus?s.qid:null}
     else if(mus&&!s.paused&&A.spPausedBy===s.qid&&!SPOT.st.playing){A.spPausedBy=null;SPOT.resume()}}
@@ -2208,14 +2208,14 @@ const SPOT=(()=>{const J=k=>{try{return JSON.parse(LS.get(k)||'null')}catch(e){r
   /* at = momento (Date.now) en el que debe empezar a oírse. Arrancamos antes en silencio, saltamos al segundo
      correcto (algunos altavoces ignoran position_ms) y subimos el volumen justo en "at". */
   async function play(i,at){st.err='';st.busy=true;bump();let muted=false,vol=null,held=false;try{const tr=await track(i);const so=C.songs[i],pos=so.st!=null?Math.min(so.st*1000,Math.max(0,tr.d-45000)):Math.min(Math.floor(tr.d*(.25+Math.random()*.35)),Math.max(0,tr.d-45000));
-      st.mcode='';vol=await curVol();if(vol!=null&&vol>0)muted=await setVol(0);st.mute=muted?'ok':vol==null?'na':'fail';
+      st.mcode='';vol=await curVol();if(vol!=null&&vol>0)muted=await setVol(0);st.mute=muted?'ok':vol==null?'na':'fail';if(muted)await new Promise(x=>setTimeout(x,450));
       let r=await api('PUT','/me/player/play'+dq(),{uris:[tr.u],position_ms:pos});
       if((r.status===404||r.status===502)&&st.dev){await api('PUT','/me/player',{device_ids:[st.dev],play:false});await new Promise(x=>setTimeout(x,900));r=await api('PUT','/me/player/play'+dq(),{uris:[tr.u],position_ms:pos})}
       if(r.status===404&&!st.dev){await devices();const a=st.devs.find(d=>d.is_active)||(st.devs.length===1&&st.devs[0]);if(a){r=await api('PUT','/me/player/play?device_id='+encodeURIComponent(a.id),{uris:[tr.u],position_ms:pos})}}
       if(r.status<200||r.status>=300)throw new Error(r.status===404?'nodevice':'play '+r.status);
       /* sin silencio: paramos enseguida, saltamos en pausa y reanudamos justo a tiempo */
       if(!muted&&at){try{const pr=await api('PUT','/me/player/pause'+dq());held=pr.status<300}catch(e){}}
-      for(let k=0;k<4;k++){await new Promise(x=>setTimeout(x,450+k*300));try{const q=await api('GET','/me/player');if(q.status===200){const j=await q.json();if(j&&j.item&&j.item.uri===tr.u&&Math.abs((j.progress_ms||0)-pos)<3000)break}await api('PUT','/me/player/seek?position_ms='+pos+devQ())}catch(e){}}
+      for(let k=0;k<4;k++){await new Promise(x=>setTimeout(x,450+k*300));try{const q=await api('GET','/me/player');if(q.status===200){const j=await q.json();if(held&&j&&j.is_playing)await api('PUT','/me/player/pause'+dq());if(j&&j.item&&j.item.uri===tr.u&&Math.abs((j.progress_ms||0)-pos)<3000)break}await api('PUT','/me/player/seek?position_ms='+pos+devQ())}catch(e){}}
       if(at){const w=at-Date.now()-(held?250:0);if(w>0)await new Promise(x=>setTimeout(x,w))}
       if(held){await api('PUT','/me/player/play'+dq());held=false}
       if(muted){await setVol(vol);muted=false}
