@@ -1306,7 +1306,7 @@ S('Shake It Off','Taylor Swift',[["Happy", "Pharrell Williams"], ["Can’t Stop 
 S('Y Que Fue?','Don Miguelo',[["Ay Vamos", "J Balvin"], ["Hasta Abajo", "Don Omar"], ["Dura", "Daddy Yankee"]],1)
 ];})();
 
-KerstEngine.VER='9-dic-n';
+KerstEngine.VER='9-dic-o';
 if(typeof module!=='undefined')module.exports=KerstEngine;
 </script>
 <script>
@@ -1851,7 +1851,7 @@ function makeApp(root,o){
     h+=`<div class="hsec"><h5>${H.launch}</h5><div class="gl" style="${canL?'':'opacity:.45'}">${['q','m','p','f','e','r','d','t'].map(ty=>`<button data-a="h" data-v="launch" data-x="${ty}" ${ty==='f'&&nf<3?'style="opacity:.35"':''}>${icon(ty,38)}<span>${esc(GN(ty))}</span></button>`).join('')}<button data-a="h" data-v="launch">${icon('x',38)}<span>${H.random}</span></button></div></div>`;
     if(!DEMO&&window.SPOT){const ss=SPOT.st;h+=`<div class="hsec"><h5>${H.spT}</h5>`+(!SPOT.ok()?`<div class="sub" style="font-size:13px">${H.spNoId}</div>`:!SPOT.on()?`<button class="btn green w" data-a="splogin">${H.spCon}</button>${ss.err?`<div class="sub" style="font-size:12px">⚠️ ${esc(ss.err)}</div>`:''}`:
       `<div style="display:flex;gap:6px;align-items:center"><select data-sp-dev class="inp" style="flex:1;padding:8px;font-size:14px"><option value="" ${ss.dev?'':'selected'}>${H.spActive}</option>${ss.devs.map(d=>`<option value="${esc(d.id)}" ${d.id===ss.dev?'selected':''}>${esc(d.name)}${d.is_active?' 🔊':''}</option>`).join('')}</select><button class="btn ghost sm" data-a="spdevs">↻</button></div><div class="sub" style="font-size:12px;margin-top:6px">${H.spNoDev}</div><div class="sub" style="font-size:12px;margin:6px 0">${H.spAuto}</div><div class="hgrid2"><button class="btn ghost sm" data-a="sptest">${H.spTest}</button><button class="btn ghost sm" data-a="splogout">${H.spOff}</button></div>`)+`</div>`}
-    if(!DEMO&&window.SPOT&&SPOT.on()){const pl=SPOT.st.pl;h+=`<div class="hsec">`+(pl&&!pl.done&&!pl.err?`<div class="sub">⏳ ${H.plBusy} ${pl.n}/${pl.t}</div>`:pl&&pl.done?`<div class="sub">✅ ${H.plDone}${pl.miss.length?' · '+H.plMiss+' '+esc(pl.miss.join(', ')):''}</div><a class="btn green w" style="margin-top:8px;display:block;text-align:center;text-decoration:none" href="${esc(pl.url)}" target="_blank" rel="noopener">🎵 ${H.plOpen}</a>`:`<button class="btn ghost w sm" data-a="spplaylist">📋 ${H.plMake}</button>${pl&&pl.err?`<div class="sub" style="font-size:12px;margin-top:6px">⚠️ ${pl.err==='scope'?H.plScope:esc(pl.err)}</div>`:''}`)+`</div>`}
+    if(!DEMO&&window.SPOT&&SPOT.on()){const pl=SPOT.st.pl;h+=`<div class="hsec">`+(pl&&!pl.done&&!pl.err?`<div class="sub">⏳ ${H.plBusy} ${pl.n}/${pl.t}</div>`:pl&&pl.done?`<div class="sub">✅ ${H.plDone}${pl.miss.length?' · '+H.plMiss+' '+esc(pl.miss.join(', ')):''}</div><a class="btn green w" style="margin-top:8px;display:block;text-align:center;text-decoration:none" href="${esc(pl.url)}" target="_blank" rel="noopener">🎵 ${H.plOpen}</a>`:`<button class="btn ghost w sm" data-a="spplaylist">📋 ${H.plMake}</button>${pl&&pl.err?`<div class="sub" style="font-size:12px;margin-top:6px">⚠️ ${pl.err==='scope'?H.plScope+' <button class="btn green sm" data-a="splogin" style="margin-top:6px">🔗 '+H.spCon+'</button>':esc(pl.err)}</div>`:''}`)+`</div>`}
     h+=`<div class="hsec"><h5>${H.mult}</h5><div class="seg">${[1,2,3].map(m=>`<button class="${s.mult===m?'on':''}" data-a="h" data-v="mult" data-x="${m}">x${m}</button>`).join('')}</div></div>`;
     h+=`<div class="hsec"><button class="tg ${s.hide?'on':''}" data-a="h" data-v="hide"><span>${H.hide}</span><i></i></button></div>`;
     h+=s.m==='wait'||s.m==='lobby'?`<div class="hsec"><h5>${H.timerT}</h5><div class="sub" style="font-size:12.5px;margin-bottom:8px">${H.timerS}</div><div class="seg">${[5,10,15,20,30].map(m=>`<button data-a="h" data-v="timer" data-x="${m}">${m}′</button>`).join('')}</div>${s.auto&&s.once?`<div class="sub" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><span>⏳ <b data-next></b></span>${b('timer',H.timerOff,'ghost sm',0)}</div>`:''}</div>`:'';
@@ -2178,10 +2178,10 @@ const SPOT=(()=>{const J=k=>{try{return JSON.parse(LS.get(k)||'null')}catch(e){r
   const bump=()=>{st.ver++};
   const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   async function login(){LS.set('lang',L);const v=b64u(crypto.getRandomValues(new Uint8Array(48)));LS.set('spver',v);const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
-    location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:cid(),scope:'user-modify-playback-state user-read-playback-state playlist-modify-private playlist-read-private',redirect_uri:RU,code_challenge_method:'S256',code_challenge:ch,state:'kerstspot'})}
+    location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:cid(),scope:'user-modify-playback-state user-read-playback-state playlist-modify-private playlist-read-private',redirect_uri:RU,code_challenge_method:'S256',code_challenge:ch,state:'kerstspot',show_dialog:'true'})}
   async function tokReq(p){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(Object.assign({client_id:cid()},p))});
     if(!r.ok){if(p.grant_type==='refresh_token'){st.tok=null;JS('sptok',null)}throw new Error('login '+r.status)}const j=await r.json();
-    st.tok={a:j.access_token,r:j.refresh_token||(st.tok&&st.tok.r),e:Date.now()+(j.expires_in-60)*1000};JS('sptok',st.tok);bump()}
+    st.tok={a:j.access_token,r:j.refresh_token||(st.tok&&st.tok.r),e:Date.now()+(j.expires_in-60)*1000,sc:j.scope||(st.tok&&st.tok.sc)||''};JS('sptok',st.tok);bump()}
   async function handleRedirect(){if(Q.get('state')!=='kerstspot')return;const code=Q.get('code');history.replaceState(null,'',location.pathname+'?lang='+L);
     if(!code){st.err=Q.get('error')||'login';bump();return}
     try{await tokReq({grant_type:'authorization_code',code,redirect_uri:RU,code_verifier:LS.get('spver')});await devices()}catch(e){st.err=e.message;bump()}}
@@ -2201,8 +2201,8 @@ const SPOT=(()=>{const J=k=>{try{return JSON.parse(LS.get(k)||'null')}catch(e){r
       if(r.status<200||r.status>=300)throw new Error(r.status===404?'nodevice':'play '+r.status);st.playing=true;return true}catch(e){st.err=e.message;return false}finally{st.busy=false;bump()}}
   async function pause(){st.playing=false;bump();try{await api('PUT','/me/player/pause'+dq())}catch(e){}}
   async function resume(){try{const r=await api('PUT','/me/player/play'+dq());if(r.status<300){st.playing=true}}catch(e){}bump()}
-  async function makePlaylist(){st.pl={n:0,t:C.songs.length,err:''};bump();try{const me=await api('GET','/me');if(me.status===403||me.status===401)throw new Error('scope');if(!me.ok)throw new Error('me '+me.status);const uid=(await me.json()).id;
-      const cr=await api('POST','/users/'+encodeURIComponent(uid)+'/playlists',{name:'Kerstspel 2026',public:false,description:'Las 56 canciones del juego, en orden'});if(cr.status===403)throw new Error('scope');if(!cr.ok)throw new Error('create '+cr.status);const pid=(await cr.json()).id;
+  async function makePlaylist(){st.pl={n:0,t:C.songs.length,err:''};bump();try{if(st.tok&&st.tok.sc&&!/playlist-modify/.test(st.tok.sc))throw new Error('scope');const me=await api('GET','/me');if(!me.ok)throw new Error('me '+me.status+' '+(await me.text()).slice(0,80));const uid=(await me.json()).id;
+      const cr=await api('POST','/users/'+encodeURIComponent(uid)+'/playlists',{name:'Kerstspel 2026',public:false,description:'Las 56 canciones del juego, en orden'});if(cr.status===403)throw new Error('scope');if(!cr.ok)throw new Error('create '+cr.status+' '+(await cr.text()).slice(0,80));const pid=(await cr.json()).id;
       const uris=[],miss=[];for(let i=0;i<C.songs.length;i++){try{uris.push((await track(i)).u)}catch(e){miss.push(C.songs[i][0])}st.pl.n=i+1;bump()}
       for(let i=0;i<uris.length;i+=100){const r=await api('POST','/playlists/'+pid+'/tracks',{uris:uris.slice(i,i+100)});if(!r.ok)throw new Error('add '+r.status)}
       st.pl.done=1;st.pl.miss=miss;st.pl.url='https://open.spotify.com/playlist/'+pid}catch(e){st.pl.err=e.message}bump()}
