@@ -1306,7 +1306,7 @@ S('Shake It Off','Taylor Swift',[["Happy", "Pharrell Williams"], ["Can’t Stop 
 S('Y Que Fue?','Don Miguelo',[["Ay Vamos", "J Balvin"], ["Hasta Abajo", "Don Omar"], ["Dura", "Daddy Yankee"]],1)
 ];})();
 
-KerstEngine.VER='9-dic-p';
+KerstEngine.VER='9-dic-q';
 if(typeof module!=='undefined')module.exports=KerstEngine;
 </script>
 <script>
@@ -2201,10 +2201,9 @@ const SPOT=(()=>{const J=k=>{try{return JSON.parse(LS.get(k)||'null')}catch(e){r
       if(r.status<200||r.status>=300)throw new Error(r.status===404?'nodevice':'play '+r.status);st.playing=true;return true}catch(e){st.err=e.message;return false}finally{st.busy=false;bump()}}
   async function pause(){st.playing=false;bump();try{await api('PUT','/me/player/pause'+dq())}catch(e){}}
   async function resume(){try{const r=await api('PUT','/me/player/play'+dq());if(r.status<300){st.playing=true}}catch(e){}bump()}
-  async function makePlaylist(){st.pl={n:0,t:C.songs.length,err:''};bump();try{if(st.tok&&st.tok.sc&&!/playlist-modify/.test(st.tok.sc))throw new Error('scope');const me=await api('GET','/me');if(!me.ok)throw new Error('me '+me.status+' '+(await me.text()).slice(0,80));const uid=(await me.json()).id;
-      const cr=await api('POST','/users/'+encodeURIComponent(uid)+'/playlists',{name:'Kerstspel 2026',public:false,description:'Las 56 canciones del juego, en orden'});if(!cr.ok){const tx=(await cr.text()).slice(0,120);console.error('playlist',cr.status,tx);throw new Error('create '+cr.status+' '+tx+' · scopes: '+(st.tok.sc||'?'))}const pid=(await cr.json()).id;
+  async function makePlaylist(){st.pl={n:0,t:C.songs.length,err:''};bump();try{if(st.tok&&st.tok.sc&&!/playlist-modify/.test(st.tok.sc))throw new Error('scope');const cr=await api('POST','/me/playlists',{name:'Kerstspel 2026',public:false,description:'Las 56 canciones del juego, en orden'});if(!cr.ok){const tx=(await cr.text()).slice(0,120);console.error('playlist',cr.status,tx);throw new Error('create '+cr.status+' '+tx+' · scopes: '+(st.tok.sc||'?'))}const pid=(await cr.json()).id;
       const uris=[],miss=[];for(let i=0;i<C.songs.length;i++){try{uris.push((await track(i)).u)}catch(e){miss.push(C.songs[i][0])}st.pl.n=i+1;bump()}
-      for(let i=0;i<uris.length;i+=100){const r=await api('POST','/playlists/'+pid+'/tracks',{uris:uris.slice(i,i+100)});if(!r.ok)throw new Error('add '+r.status)}
+      for(let i=0;i<uris.length;i+=100){let r=await api('POST','/playlists/'+pid+'/items',{uris:uris.slice(i,i+100)});if(r.status===404||r.status===403)r=await api('POST','/playlists/'+pid+'/tracks',{uris:uris.slice(i,i+100)});if(!r.ok)throw new Error('add '+r.status+' '+(await r.text()).slice(0,100))}
       st.pl.done=1;st.pl.miss=miss;st.pl.url='https://open.spotify.com/playlist/'+pid}catch(e){st.pl.err=e.message}bump()}
   return {st,login,handleRedirect,devices,play,pause,resume,makePlaylist,ok:()=>!!cid(),on:()=>!!st.tok,
     logout(){st.tok=null;JS('sptok',null);st.devs=[];bump()},setDev(id){st.dev=id;LS.set('spdev',id);bump()},
