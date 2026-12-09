@@ -1306,7 +1306,7 @@ S('Shake It Off','Taylor Swift',[["Happy", "Pharrell Williams"], ["Can’t Stop 
 S('Y Que Fue?','Don Miguelo',[["Ay Vamos", "J Balvin"], ["Hasta Abajo", "Don Omar"], ["Dura", "Daddy Yankee"]],1,29)
 ];})();
 
-KerstEngine.VER='9-dic-y';
+KerstEngine.VER='9-dic-z';
 if(typeof module!=='undefined')module.exports=KerstEngine;
 </script>
 <script>
@@ -1632,7 +1632,7 @@ function makeApp(root,o){
       if(!HOST){if(s.my)k+='|a';else if(A.sent===s.qid)k+='|s';if(s.gift)k+='|g'+s.gift.p+(s.gift.need?'n':'')+(s.gift.r?'r':'');if(y==='f')k+=s.mine}
       if(y==='r')k+='|'+(n<s.go?'w':'g')+(!HOST&&(A.rv!=null||s.my)?'d':'');
       if(y==='t')k+='|'+(n<s.go?'c':n<s.end?'r':'e');
-      if(y==='d')k+='|'+(s.dr===A.me)+'|'+s.armed+'|'+(!!s.wc)+(!!s.w)+'|'+(s.armed?Math.max(0,Math.ceil((s.st-nowS())/1000)):0);if(y==='m')k+='|'+s.armed+'|'+(!s.armed&&s.cd?Math.max(0,Math.ceil((s.cd-n)/1000)):0)+(HOST&&window.SPOT?'|'+SPOT.st.ver:'')}
+      if(y==='d')k+='|'+(s.dr===A.me)+'|'+s.armed+'|'+(!!s.wc)+(!!s.w)+'|'+(s.armed?Math.max(0,Math.ceil((s.st-nowS())/1000)):0);if(y==='m')k+='|'+s.armed+'|'+(!s.armed&&s.cd?Math.max(0,Math.ceil((s.cd-n)/1000)):0)+(HOST&&window.SPOT&&!(!s.armed&&s.cd&&n<s.cd)?'|'+SPOT.st.ver:'')}
     if(s.m==='final')k+='|'+finPh()+(finRv()?'r':'')+N().length;
     if(s.m==='show')k+='|'+s.slide+N().length;
     if(s.m==='intro'&&!HOST)k+='|'+(s.ready||[]).includes(A.me);
@@ -1730,7 +1730,7 @@ function makeApp(root,o){
       return hud(s)+qc()+`<div class="tiles">${s.opt.map((op,k)=>qtile(k,esc(op[li()]),1)).join('')}</div>`}
     if(y==='m'){const mcd=!s.armed&&s.cd?Math.ceil((s.cd-nowS())/1000):0;
       if(mcd>0)return hud(s,1)+`<div class="intro" style="flex:1"><div style="font-size:54px">🔇</div><div class="h2">${t.mCd}</div><div class="cdn">${mcd}</div><div class="sub">${t.mCdS}</div></div>`;
-      if(SP&&s.mk==='sp'){const so=C.songs[s.mi],SPo=HOST&&!DEMO&&window.SPOT&&SPOT.on(),ss=SPo&&SPOT.st;const box=SPo?`<div class="spbox"><div class="h2">${esc(so[0])} – ${esc(so[1])}</div><div class="sub" style="color:#fff">${ss.busy?t.h.spBusy:ss.err==='nodevice'?t.h.spNoAct:ss.err?t.h.spErr+' ('+esc(ss.err)+')':ss.playing?t.h.spPlaying.replace('{d}',esc(SPOT.devName()||'Spotify')):''}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn ghost sm" data-a="sppause">⏸</button><button class="btn ghost sm" data-a="spres">▶</button><button class="btn ghost sm" data-a="spplay">${t.h.spRetry}</button></div>${s.armed?'':`<button class="btn gold" style="font-size:18px" data-a="h" data-v="go">${t.h.armB}</button>`}</div>`:`<div class="spbox"><div class="sub" style="color:#fff">${t.h.playNow.replace('{n}',s.mi+1)}</div><div class="h2">${esc(so[0])} – ${esc(so[1])}</div>${s.armed?'':`<button class="btn gold" style="font-size:20px" data-a="h" data-v="go">${t.h.armB}</button>`}<a href="https://open.spotify.com/search/${encodeURIComponent(so[0]+' '+so[1])}" target="_blank" rel="noopener">Spotify ↗</a></div>`;
+      if(SP&&s.mk==='sp'){const so=C.songs[s.mi],SPo=HOST&&!DEMO&&window.SPOT&&SPOT.on(),ss=SPo&&SPOT.st;const box=SPo?`<div class="spbox"><div class="h2">${esc(so[0])} – ${esc(so[1])}</div><div class="sub" style="color:#fff">${!s.armed&&s.cd&&nowS()<s.cd?'🔇':ss.busy?t.h.spBusy:ss.err==='nodevice'?t.h.spNoAct:ss.err?t.h.spErr+' ('+esc(ss.err)+')':ss.playing?t.h.spPlaying.replace('{d}',esc(SPOT.devName()||'Spotify')):''}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn ghost sm" data-a="sppause">⏸</button><button class="btn ghost sm" data-a="spres">▶</button><button class="btn ghost sm" data-a="spplay">${t.h.spRetry}</button></div>${s.armed?'':`<button class="btn gold" style="font-size:18px" data-a="h" data-v="go">${t.h.armB}</button>`}</div>`:`<div class="spbox"><div class="sub" style="color:#fff">${t.h.playNow.replace('{n}',s.mi+1)}</div><div class="h2">${esc(so[0])} – ${esc(so[1])}</div>${s.armed?'':`<button class="btn gold" style="font-size:20px" data-a="h" data-v="go">${t.h.armB}</button>`}<a href="https://open.spotify.com/search/${encodeURIComponent(so[0]+' '+so[1])}" target="_blank" rel="noopener">Spotify ↗</a></div>`;
         return hud(s,!s.armed)+box+`<div class="tiles">${s.opt.map((op,k)=>qtile(k,esc(op[li()]),0,k===s.ok)).join('')}</div>${waitN()}`}
       if(!SP&&!s.armed)return hud(s,1)+`<div class="card voted" style="margin-top:20px"><div style="font-size:60px;animation:beat .6s infinite alternate">🎧</div><div class="h1">${t.listen}</div><div class="sub">${t.listenS}</div></div>`;
       if(SP){const so=s.mk==='sp'&&C.songs[s.mi],box=s.mk==='mel'?`<div class="spbox" style="background:linear-gradient(180deg,#7aa2ff,#5b3fd6);box-shadow:0 7px 0 #3a2596"><div class="h2">${t.h.playing}</div><button class="btn ghost sm" data-a="mel">${t.h.replay}</button></div>`:`<div class="spbox"><div class="sub" style="color:#fff">${t.h.playNow}</div><div class="h2">${esc(so[0])} – ${esc(so[1])}</div><a href="https://open.spotify.com/search/${encodeURIComponent(so[0]+' '+so[1])}" target="_blank" rel="noopener">▶ ${t.h.openSp}</a></div>`;
@@ -2202,11 +2202,15 @@ const SPOT=(()=>{const J=k=>{try{return JSON.parse(LS.get(k)||'null')}catch(e){r
   const dq=()=>st.dev?'?device_id='+encodeURIComponent(st.dev):'';
   const devQ=()=>st.dev?'&device_id='+encodeURIComponent(st.dev):'';
   async function setVol(v){try{const r=await api('PUT','/me/player/volume?volume_percent='+v+devQ());return r.status<300}catch(e){return false}}
-  async function curVol(){try{const q=await api('GET','/me/player');if(q.status!==200)return null;const j=await q.json();return j&&j.device&&j.device.supports_volume?j.device.volume_percent:null}catch(e){return null}}
+  /* volumen actual del altavoz: por la lista de dispositivos (funciona aunque no suene nada) y si no, por el reproductor */
+  async function curVol(){try{const r=await api('GET','/me/player/devices');if(r.status===200){const ds=(await r.json()).devices||[];st.devs=ds;const d=ds.find(x=>st.dev&&x.id===st.dev)||ds.find(x=>x.is_active)||(ds.length===1&&ds[0]);if(d&&d.supports_volume!==false&&d.volume_percent!=null)return d.volume_percent}
+      const q=await api('GET','/me/player');if(q.status!==200)return null;const j=await q.json();return j&&j.device&&j.device.supports_volume!==false&&j.device.volume_percent!=null?j.device.volume_percent:null}catch(e){return null}}
   /* at = momento (Date.now) en el que debe empezar a oírse. Arrancamos antes en silencio, saltamos al segundo
      correcto (algunos altavoces ignoran position_ms) y subimos el volumen justo en "at". */
   async function play(i,at){st.err='';st.busy=true;bump();let muted=false,vol=null;try{const tr=await track(i);const so=C.songs[i],pos=so.st!=null?Math.min(so.st*1000,Math.max(0,tr.d-45000)):Math.min(Math.floor(tr.d*(.25+Math.random()*.35)),Math.max(0,tr.d-45000));
       vol=await curVol();if(vol!=null&&vol>0)muted=await setVol(0);
+      /* sin silencio posible: no arrancamos antes de tiempo, solo ~0,6 s antes para cubrir la latencia del altavoz */
+      if(!muted&&at){const w=at-600-Date.now();if(w>0)await new Promise(x=>setTimeout(x,w))}
       let r=await api('PUT','/me/player/play'+dq(),{uris:[tr.u],position_ms:pos});
       if((r.status===404||r.status===502)&&st.dev){await api('PUT','/me/player',{device_ids:[st.dev],play:false});await new Promise(x=>setTimeout(x,900));r=await api('PUT','/me/player/play'+dq(),{uris:[tr.u],position_ms:pos})}
       if(r.status===404&&!st.dev){await devices();const a=st.devs.find(d=>d.is_active)||(st.devs.length===1&&st.devs[0]);if(a){r=await api('PUT','/me/player/play?device_id='+encodeURIComponent(a.id),{uris:[tr.u],position_ms:pos})}}
