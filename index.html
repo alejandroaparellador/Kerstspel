@@ -153,7 +153,9 @@ textarea{font:inherit;-webkit-user-select:text;user-select:text}
 .cd{font-size:140px;font-weight:900;text-align:center;margin:auto;color:var(--gold);text-shadow:0 8px 0 rgba(0,0,0,.25);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 /* dibujo */
 .wordb{background:linear-gradient(180deg,#ffd96a,#f0a51a);color:#4b2900;border-radius:16px;padding:10px 14px;font-weight:900;font-size:18px;text-align:center;box-shadow:0 5px 0 #b07000;margin-bottom:12px}
-.cvw{background:#fff;border-radius:20px;padding:6px;box-shadow:0 8px 0 #c9d3ee,0 16px 30px rgba(0,0,0,.3);width:100%;max-width:340px;margin:0 auto;aspect-ratio:1}
+.app>.wrap{container-type:size}
+.cvw{background:#fff;border-radius:20px;padding:6px;box-shadow:0 8px 0 #c9d3ee,0 16px 30px rgba(0,0,0,.3);width:100%;max-width:min(340px,62cqh);margin:0 auto;aspect-ratio:1}
+.cvw.cvg{max-width:min(340px,40cqh)}
 .cvw canvas,.cvw img{width:100%;height:100%;display:block;border-radius:15px;touch-action:none;background:#fff}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
 .sw{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,0,0,.3)}
@@ -555,7 +557,22 @@ body.demo #root{display:flex;align-items:center;justify-content:center;gap:30px;
 .hans{background:rgba(255,215,90,.1);border:1px solid rgba(255,215,90,.45);border-radius:14px;padding:12px 14px;line-height:1.4}.hans .hq{font-size:13px;opacity:.75;margin-bottom:6px}.hans .ha{font-size:18px;font-weight:800;color:#7dffa8;margin-bottom:6px}.hans .hw{font-size:15px}.hans .hw b{color:#ffd75a}
 
 /* accesibilidad: letras grandes (menú ☰) */
-.app.bigtxt{zoom:1.25}.app.bigtxt .sgames{gap:6px}.app.bigtxt .sgames div{font-size:11px}.app.bigtxt .scr,.app.bigtxt .scr *,.app.bigtxt .pms *,.app.bigtxt .pausev *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+/* el zoom va en el contenido y en las ventanas emergentes, no en el botón ☰ ni en el menú (así siempre responden al dedo) */
+/* escala por transform (se comporta igual en todos los navegadores): la caja se hace 1/z y se amplía ×z */
+.app.bigtxt>.wrap,.app.bigtxt>.pausev{transform:scale(var(--bz,1.25));transform-origin:0 0;width:calc(100% / var(--bz,1.25));height:calc(100% / var(--bz,1.25));flex:none}
+.app.bigtxt>.pausev{inset:auto;left:0;top:0;animation:none}
+.app.bigtxt .pmb{width:52px;height:52px;font-size:27px;right:14px}
+.app.bigtxt .pms .btn{font-size:20px;padding:14px}
+.app.bigxl{--bz:1.6}
+.app.bigtxt .tile{font-size:21px;padding:14px 10px}
+.app.bigxl .tile{font-size:19px;padding:12px 5px}
+.app.bigxl .qc{font-size:20px;padding:14px 12px;min-height:80px}
+.app.bigxl .tiles{grid-auto-rows:minmax(96px,1fr)}
+.app.bigtxt .tiles{grid-auto-rows:minmax(80px,1fr)}
+.tile{overflow-wrap:anywhere}
+.app.bigtxt .btn,.app.bigtxt .inp{font-size:19px}
+/* en tablet el zoom lo calcula bigZoom() en JS según ancho Y alto (en horizontal no cabe más) */.app.bigtxt .sgames{gap:6px}.app.bigtxt .sgames div{font-size:11px}
+.app.bigxl .sgames div{font-size:9.5px}.app.bigtxt .scr,.app.bigtxt .scr *,.app.bigtxt .pms *,.app.bigtxt .pausev *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
 .verb{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:70;background:#ffd75a;color:#1b2140;border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .tile.lg{font-size:15px;line-height:1.1}.tile.xl{font-size:13px;line-height:1.08}.tiles.sm .tile.lg{font-size:14px}.tiles.sm .tile.xl{font-size:12.5px}
 </style></head><body>
@@ -1314,7 +1331,7 @@ S('Shake It Off','Taylor Swift',[["Happy", "Pharrell Williams"], ["Can’t Stop 
 S('Y Que Fue?','Don Miguelo',[["Ay Vamos", "J Balvin"], ["Hasta Abajo", "Don Omar"], ["Dura", "Daddy Yankee"]],1,29)
 ];})();
 
-KerstEngine.VER='18-dic-b';
+KerstEngine.VER='21-dic-d';
 if(typeof module!=='undefined')module.exports=KerstEngine;
 </script>
 <script>
@@ -1356,7 +1373,7 @@ pickGift:'Kies een cadeau!',pickVictim:'Van wie steel / ruil je?',youVoted:'Jouw
 mine:'Dit is jouw feitje! 😄',mineS:'Houd je pokerface… de anderen raden nu.',red:'Wacht…',redS:'Tik pas als het groen wordt',green:'TIK!',early:'Te vroeg!',
 tapNow:'TIK!',taps:'tikken',fin:'Finish!',draw:'Teken',drawing:'tekent…',
 real:'Juiste antwoord',itwas:'Het was…',most:'Meeste stemmen',fooled:'heeft {n} mensen beetgenomen',nobody:'Niemand',exact:'Precies goed!',drawer:'Tekenaar',
-podium:'Tussenstand',mvp:'Ster van dit spel',pts:'pnt',you:'jij',noAns:'Geen antwoord',why:'Waarom?',mCd:'Stil… het volgende nummer begint over',wkL:'Scherm altijd aan',bigL:'Grote letters',yes:'AAN',no:'UIT',pushFix:'Alarmen staan geblokkeerd – hoe fix ik dat?',pushDenied:'Meldingen zijn geblokkeerd voor deze site. Zet ze aan via de instellingen van je telefoon of browser (Meldingen → toestaan) en kom terug.',pushNa:'Deze browser ondersteunt geen meldingen. Laat het spel gewoon open staan: het scherm blijft aan en het alarm komt op het scherm.',instB:'Op beginscherm zetten',instHow:'Open het menu van je browser (⋮ of Delen) en kies “Toevoegen aan beginscherm”.',mCdS:'Luister goed en kies snel!',claimT:'Ben jij {n}?',claimS:'Alleen tikken als dit echt jouw personage is.',claimYes:'Ja, dat ben ik',claimNo:'Nee, terug',search:'Zoek je naam',bigOn:'Grote letters',bigOff:'Normale letters',newVer:'Nieuwe versie: tik om te vernieuwen',roundPts:'Jouw punten dit spel',
+podium:'Tussenstand',mvp:'Ster van dit spel',pts:'pnt',you:'jij',noAns:'Geen antwoord',why:'Waarom?',mCd:'Stil… het volgende nummer begint over',wkL:'Scherm altijd aan',bigL:'Grote letters',bigXL:'ENORM',yes:'AAN',no:'UIT',pushFix:'Alarmen staan geblokkeerd – hoe fix ik dat?',pushDenied:'Meldingen zijn geblokkeerd voor deze site. Zet ze aan via de instellingen van je telefoon of browser (Meldingen → toestaan) en kom terug.',pushNa:'Deze browser ondersteunt geen meldingen. Laat het spel gewoon open staan: het scherm blijft aan en het alarm komt op het scherm.',instB:'Op beginscherm zetten',instHow:'Open het menu van je browser (⋮ of Delen) en kies “Toevoegen aan beginscherm”.',mCdS:'Luister goed en kies snel!',claimT:'Ben jij {n}?',claimS:'Alleen tikken als dit echt jouw personage is.',claimYes:'Ja, dat ben ik',claimNo:'Nee, terug',search:'Zoek je naam',bigOn:'Grote letters',bigOff:'Normale letters',newVer:'Nieuwe versie: tik om te vernieuwen',roundPts:'Jouw punten dit spel',
 reconnect:'Verbinding herstellen…',pmExit:'Uit het spel stappen',pmClose:'Sluiten',dpT:'JIJ MAG TEKENEN!',dpS:'Kies wat je wilt tekenen',dpWho:'{n} gaat tekenen',dpWait:'Even wachten, er wordt gekozen wat er getekend wordt…',dpGo:'Maak je klaar!',waitHost:'Wachten op de tablet van de spelleider…',listen:'🎧 Luister goed…',listenS:'Zodra het nummer speelt, kun je antwoorden!',hostL:'🎛️ Ik ben de spelleider',pinT:'Spelleider',pinS:'Vul de pincode in',pinBad:'Verkeerde pincode',enterB:'Naar binnen',howB:'📖 Zo werkt het & prijzen',close:'Sluiten',prize:'Prijs',allGift:'🎁 En voor alle anderen: een troostprijs!',
 sl:[{t:'Welkom bij Kerstspel 2026!',s:'Vanavond spelen we samen met onze telefoon 🎄'},{t:'Zo werkt het',b:[['🔔','Je telefoon gaat onverwacht af tijdens het diner'],['✋','Tik op “Ik ben klaar!” en lees de regels'],['⚡','Snel antwoorden = meer punten'],['🏆','Aan het eind: de grote finale!']]},{t:'De spellen'},{t:'Extra’s',b:[['🎁','Cadeaus bij goede antwoorden: punten, stelen, steenkool…'],['⚖️','Wie achterstaat krijgt betere cadeaus'],['👶','Kinderen krijgen extra punten'],['x2','Soms telt een spel dubbel of driedubbel!'],['🤫','De stand kan geheim blijven tot het eind']]},{t:'De prijzen'},{t:'Laten we spelen!',s:'Houd je telefoon dichtbij, met geluid aan 🔊',x:'Vrolijk kerstfeest! 🎄'}],readyB:'✋ Ik ben klaar!',readyOk:'Je bent klaar!',readyWait:'Wachten tot de spelleider het spel start…',readyL:'Klaar',pause:'Pauze',pauseS:'De spelleider heeft het spel even stilgezet ☕',resume:'▶ Verder spelen',
 x2:'DUBBELE PUNTEN!',x3:'DRIEDUBBELE PUNTEN!',
@@ -1391,7 +1408,7 @@ pickGift:'¡Elige un regalo!',pickVictim:'¿A quién robas / cambias?',youVoted:
 mine:'¡Este dato es tuyo! 😄',mineS:'Pon cara de póker… los demás están adivinando.',red:'Espera…',redS:'Toca solo cuando se ponga verde',green:'¡TOCA!',early:'¡Demasiado pronto!',
 tapNow:'¡TOCA!',taps:'toques',fin:'¡Meta!',draw:'Dibuja',drawing:'está dibujando…',
 real:'Respuesta correcta',itwas:'Era de…',most:'Más votados',fooled:'ha engañado a {n}',nobody:'Nadie',exact:'¡Exacto!',drawer:'Dibujante',
-podium:'Clasificación',mvp:'Estrella de esta ronda',pts:'pts',you:'tú',noAns:'Sin respuesta',why:'¿Por qué?',mCd:'Silencio… la siguiente canción empieza en',wkL:'Pantalla siempre encendida',bigL:'Letras grandes',yes:'SÍ',no:'NO',pushFix:'Alarmas bloqueadas – ¿cómo lo arreglo?',pushDenied:'Las notificaciones están bloqueadas para esta web. Actívalas en los ajustes del teléfono o del navegador (Notificaciones → permitir) y vuelve.',pushNa:'Este navegador no admite notificaciones. Deja el juego abierto: la pantalla se queda encendida y la alarma sale en pantalla.',instB:'Poner en la pantalla de inicio',instHow:'Abre el menú del navegador (⋮ o Compartir) y elige “Añadir a pantalla de inicio”.',mCdS:'¡Escucha bien y elige rápido!',claimT:'¿Eres tú, {n}?',claimS:'Toca solo si este personaje es el tuyo.',claimYes:'Sí, soy yo',claimNo:'No, volver',search:'Busca tu nombre',bigOn:'Letras grandes',bigOff:'Letras normales',newVer:'Nueva versión: toca para actualizar',roundPts:'Tus puntos en este juego',
+podium:'Clasificación',mvp:'Estrella de esta ronda',pts:'pts',you:'tú',noAns:'Sin respuesta',why:'¿Por qué?',mCd:'Silencio… la siguiente canción empieza en',wkL:'Pantalla siempre encendida',bigL:'Letras grandes',bigXL:'ENORMES',yes:'SÍ',no:'NO',pushFix:'Alarmas bloqueadas – ¿cómo lo arreglo?',pushDenied:'Las notificaciones están bloqueadas para esta web. Actívalas en los ajustes del teléfono o del navegador (Notificaciones → permitir) y vuelve.',pushNa:'Este navegador no admite notificaciones. Deja el juego abierto: la pantalla se queda encendida y la alarma sale en pantalla.',instB:'Poner en la pantalla de inicio',instHow:'Abre el menú del navegador (⋮ o Compartir) y elige “Añadir a pantalla de inicio”.',mCdS:'¡Escucha bien y elige rápido!',claimT:'¿Eres tú, {n}?',claimS:'Toca solo si este personaje es el tuyo.',claimYes:'Sí, soy yo',claimNo:'No, volver',search:'Busca tu nombre',bigOn:'Letras grandes',bigOff:'Letras normales',newVer:'Nueva versión: toca para actualizar',roundPts:'Tus puntos en este juego',
 reconnect:'Reconectando…',pmExit:'Salir del juego',pmClose:'Cerrar',dpT:'¡TE TOCA DIBUJAR!',dpS:'Elige cuál de las dos opciones quieres dibujar',dpWho:'Le toca dibujar a {n}',dpWait:'Está eligiendo qué va a dibujar…',dpGo:'¡Preparados!',waitHost:'Esperando a la tablet del organizador…',listen:'🎧 Escucha bien…',listenS:'¡En cuanto suene la canción podrás responder!',hostL:'🎛️ Soy el organizador',pinT:'Organizador',pinS:'Escribe el PIN',pinBad:'PIN incorrecto',enterB:'Entrar',howB:'📖 Cómo se juega y premios',close:'Cerrar',prize:'Premio',allGift:'🎁 Y para el resto: ¡premio de consolación!',
 sl:[{t:'¡Bienvenidos al Kerstspel 2026!',s:'Esta noche jugamos todos juntos con el móvil 🎄'},{t:'Cómo funciona',b:[['🔔','El móvil sonará por sorpresa durante la cena'],['✋','Pulsa “¡Estoy listo!” y lee las reglas'],['⚡','Responde rápido = más puntos'],['🏆','Al final: ¡la gran final!']]},{t:'Los juegos'},{t:'Extras',b:[['🎁','Regalos al acertar: puntos, robar, carbón…'],['⚖️','Quien va por detrás recibe mejores regalos'],['👶','Los niños tienen puntos extra'],['x2','¡Algunos juegos valen doble o triple!'],['🤫','La clasificación puede ser secreta hasta el final']]},{t:'Los premios'},{t:'¡A jugar!',s:'Ten el móvil cerca y con sonido 🔊',x:'¡Feliz Navidad! 🎄'}],readyB:'✋ ¡Estoy listo!',readyOk:'¡Estás listo!',readyWait:'Esperando a que el organizador empiece el juego…',readyL:'Listos',pause:'Pausa',pauseS:'El organizador ha parado el juego un momento ☕',resume:'▶ Reanudar',
 x2:'¡PUNTOS DOBLES!',x3:'¡PUNTOS TRIPLES!',
@@ -1580,7 +1597,12 @@ function makeApp(root,o){
   if(HOST){const SD=$('.hside',root),HR=$('.hroot',root),mq=matchMedia('(max-width:900px)');
     if(LS.get('hcmp')==='1')HR.classList.add('cmp');
     const zb=document.createElement('button');zb.className='hzb';zb.dataset.a='hzoom';zb.textContent='⤡';$('.hmain',root).appendChild(zb)}
-  if(!HOST){root.classList.add('isP');if(LS.get('big')==='1')root.classList.add('bigtxt')}
+  function bigZoom(){const lv=root.classList.contains('bigxl')?2:root.classList.contains('bigtxt')?1:0;if(!lv){root.style.removeProperty('--bz');return}
+    /* referencia: móvil 390×760 útiles. La pantalla manda por el lado más limitante, así en una tablet en horizontal no se aplasta */
+    const sc=Math.min((root.clientWidth||window.innerWidth)/390,(root.clientHeight||window.innerHeight)/760),z=Math.max(1,Math.min(2.6,sc*1.25*(lv>1?1.28:1)));root.style.setProperty('--bz',z.toFixed(2))}
+  function applyBig(lv){root.classList.toggle('bigtxt',lv>0);root.classList.toggle('bigxl',lv>1);bigZoom()}
+  window.addEventListener('resize',bigZoom);
+  if(!HOST){root.classList.add('isP');applyBig(+LS.get('big')||0)}
   const W=$('.wrap',root),TS=$('.toasts',root),CN=$('.conn',root),OV=HOST?$('.hmain',root):root;
   const net=o.net(HOST?'@host':A.me,s=>set(s),(ok,w)=>{CN.hidden=ok;$('span',CN).textContent=w==='host'?t.waitHost:t.reconnect});
   const nowS=()=>A.S&&A.S.paused?A.S.paused:Date.now()+A.off;
@@ -1783,7 +1805,7 @@ function alertBox(msg){const d=document.createElement('div');d.className='pausev
       const cdn=Math.ceil((s.st-nowS())/1000);
       if(cdn>0)return hud(s,1)+`<div class="intro" style="flex:1">${s.dr===A.me&&s.w?`<div class="wordb" style="font-size:24px">✏️ ${t.draw}: ${s.w[2]} ${esc(s.w[li()])}</div>`:`<div class="drwho">${av(s.dr,90)}</div><div class="h2">${esc(s.dr)} ${t.drawing}</div>`}<div class="cdn">${cdn}</div><div class="sub">${t.dpGo}</div></div>`;
       if(!SP&&s.dr===A.me&&s.w)return hud(s)+`<div class="wordb">✏️ ${t.draw}: ${s.w[2]} ${esc(s.w[li()])}</div><div class="cvw"><canvas id="cv" width="320" height="320"></canvas></div><div class="tools">${['#1b2140','#e3263f','#1fa35c','#2f6fe4','#f2a516','#8b5a2b','#ffffff'].map((c,i)=>`<button class="sw ${A.draw&&A.draw.col===c||(!A.draw&&!i)?'on':''}" style="background:${c}" data-a="col" data-v="${c}"></button>`).join('')}<button class="tl" data-a="bw" data-v="4">•</button><button class="tl on" data-a="bw" data-v="8">●</button><button class="tl" data-a="bw" data-v="18" style="font-size:24px">●</button><button class="tl" data-a="undo">↶</button><button class="tl" data-a="clr">🗑</button></div>`;
-      const top=`<div class="drh">${av(s.dr,34)}<b>${esc(s.dr)}</b> ${t.drawing}</div><div class="cvw" ${SP?'style="max-width:300px"':''}><img data-img src="${esc(s.img||BLANK)}" alt=""></div>`;
+      const top=`<div class="drh">${av(s.dr,34)}<b>${esc(s.dr)}</b> ${t.drawing}</div><div class="cvw cvg" ${SP?'style="max-width:300px"':''}><img data-img src="${esc(s.img||BLANK)}" alt=""></div>`;
       if(SP)return hud(s)+`<div style="display:flex;gap:20px;flex:1;min-height:0;align-items:center"><div style="flex:1">${top}</div><div style="flex:1"><div class="tiles" style="margin:0">${s.opt.map((op,k)=>`<div class="tile t${k} ${op[3]===s.wi?'ok-mark':''}"><span class="em">${op[2]}</span><span>${esc(op[li()])}</span></div>`).join('')}</div>${waitN()}</div></div>`;
       if(s.my||A.sent===s.qid)return hud(s)+top+waitN();
       return hud(s)+top+`<div class="tiles sm">${s.opt.map((op,k)=>`<button class="tile t${k}" data-a="ans" data-v="${op[3]}"><span class="em">${op[2]}</span><span>${esc(op[li()])}</span></button>`).join('')}</div>`}
@@ -2030,12 +2052,12 @@ function alertBox(msg){const d=document.createElement('div');d.className='pausev
     if(a==='pmenu'){const M=$('.pms',root);if(!M.hidden){M.hidden=true;return}
       const pushSt=A.push==='on'?'on':(!DEMO&&isIOS&&!standalone())?'ios':(!DEMO&&!pushOK())?'na':(window.Notification&&Notification.permission==='denied')?'denied':'off';
       const inst=standalone()?'':(window.BIP||isIOS||DEMO||!pushOK())?`<button class="btn ghost w" data-a="pminst">📲 ${t.instB}</button>`:'';
-      M.innerHTML=`<div class="pmc"><button class="btn ghost w" data-a="pmlang">🌐 ${L==='es'?'Nederlands':'Español'}</button><button class="btn ghost w" data-a="pmbig">🔍 ${t.bigL}: ${root.classList.contains('bigtxt')?t.yes:t.no}</button>${A.me?`<button class="btn ghost w" data-a="pmwk">📱 ${t.wkL}: ${LS.get('wk')==='0'?t.no:t.yes}</button>`:''}${A.me?`<button class="btn ${pushSt==='on'?'ghost':'green'} w" data-a="pmpush" data-v="${pushSt}">${pushSt==='on'?'🔔 '+t.pushOn+' ✓':pushSt==='denied'?'🔔 '+t.pushFix:t.pushB}</button>`:''}${inst}${DEMO?'':`<button class="btn ghost w" data-a="pmhost">${t.hostL}</button>`}${A.me?`<button class="btn ghost w" data-a="pmexit">🚪 ${t.pmExit}</button>`:''}<button class="btn gold w" data-a="pmenu">✕ ${t.pmClose}</button></div>`;M.hidden=false;return}
+      M.innerHTML=`<div class="pmc"><button class="btn ghost w" data-a="pmlang">🌐 ${L==='es'?'Nederlands':'Español'}</button><button class="btn ghost w" data-a="pmbig">🔍 ${t.bigL}: ${root.classList.contains('bigxl')?t.bigXL:root.classList.contains('bigtxt')?t.yes:t.no}</button>${A.me?`<button class="btn ghost w" data-a="pmwk">📱 ${t.wkL}: ${LS.get('wk')==='0'?t.no:t.yes}</button>`:''}${A.me?`<button class="btn ${pushSt==='on'?'ghost':'green'} w" data-a="pmpush" data-v="${pushSt}">${pushSt==='on'?'🔔 '+t.pushOn+' ✓':pushSt==='denied'?'🔔 '+t.pushFix:t.pushB}</button>`:''}${inst}${DEMO?'':`<button class="btn ghost w" data-a="pmhost">${t.hostL}</button>`}${A.me?`<button class="btn ghost w" data-a="pmexit">🚪 ${t.pmExit}</button>`:''}<button class="btn gold w" data-a="pmenu">✕ ${t.pmClose}</button></div>`;M.hidden=false;return}
     if(a==='pmlang'){$('.pms',root).hidden=true;setLang(L==='es'?'nl':'es');return}
     if(a==='pmpush'){$('.pms',root).hidden=true;if(v==='on')return;if(v==='ios'||(DEMO&&o.plat==='ios'&&A.push!=='on')){A.view='wiz';A.LK='';sync();return}if(v==='denied'||v==='na'){alertBox(v==='na'?t.pushNa:t.pushDenied);return}LS.set('asked','1');Promise.resolve(o.onPush&&o.onPush(A)).then(()=>{A.LK='';sync();if(A.push==='on')alertBox(t.pushOnS)});return}
     if(a==='pminst'){$('.pms',root).hidden=true;if(window.BIP){const e=window.BIP;window.BIP=null;e.prompt();e.userChoice.then(()=>{}).catch(()=>{});return}if(isIOS||(DEMO&&o.plat==='ios')){A.view='wiz';A.LK='';sync();return}alertBox(t.instHow);return}
     if(a==='pmwk'){$('.pms',root).hidden=true;const off=LS.get('wk')!=='0';LS.set('wk',off?'0':null);if(off&&A.S&&['lobby','wait'].includes(A.S.m))wake(false);else wake(true);return}
-    if(a==='pmbig'){$('.pms',root).hidden=true;const on=!root.classList.contains('bigtxt');root.classList.toggle('bigtxt',on);LS.set('big',on?'1':null);A.LK='';sync();return}
+    if(a==='pmbig'){$('.pms',root).hidden=true;const lv=((+LS.get('big')||0)+1)%3;applyBig(lv);LS.set('big',lv?String(lv):null);A.LK='';sync();return}
     if(a==='pmhost'){$('.pms',root).hidden=true;A.view='pin';A.LK='';sync();setTimeout(()=>{const i=$('#pin',root);i&&i.focus()},80);return}
     if(a==='pmexit'){$('.pms',root).hidden=true;A.me='';A.tk='';LS.set('me',null);LS.set('tk',null);A.view='';A.cr=null;A.LK='';net.setViewer('');sync();return}
     if(a==='hzoom'){const HR=$('.hroot',root),c=!HR.classList.contains('cmp');HR.classList.toggle('cmp',c);LS.set('hcmp',c?'1':null);return}
