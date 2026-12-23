@@ -788,7 +788,7 @@ function pub(vw){
   const g=S.g,host=vw==='@host',me=isP(vw)?vw:'',all=host||!S.hide||S.m==='final';
   const sc=all?S.sc:(me?{[me]:S.sc[me]}:{});
   const pl={};N().forEach(n=>pl[n]={av:S.players[n].av,kid:S.players[n].kid,age:S.players[n].age||0});
-  const o={ver:KerstEngine.VER||'',tst:S.tst||0,slide:S.slide||0,intro:S.intro||0,m:S.m,auto:S.auto,once:S.once?1:0,next:S.next,until:S.until,pl,sc,hide:S.hide&&S.m!=='final',mult:S.mult,paused:S.paused,fst:S.fst,fph:S.fph||0,stk:me?S.stk[me]:0,on:online,f:Object.keys(S.facts),myFact:me&&S.facts[me]?S.facts[me].o:'',feed:S.feed,qid:S.qid,games:S.games,gc:S.gc||{},host};
+  const o={ver:KerstEngine.VER||'',bld:KerstEngine.BUILD||0,tst:S.tst||0,slide:S.slide||0,intro:S.intro||0,m:S.m,auto:S.auto,once:S.once?1:0,next:S.next,until:S.until,pl,sc,hide:S.hide&&S.m!=='final',mult:S.mult,paused:S.paused,fst:S.fst,fph:S.fph||0,stk:me?S.stk[me]:0,on:online,f:Object.keys(S.facts),myFact:me&&S.facts[me]?S.facts[me].o:'',feed:S.feed,qid:S.qid,games:S.games,gc:S.gc||{},host};
   if(host){o.log=S.log||[];o.tack=S.tack||{}}if(host)o.hist=S.hist.slice(-20).map(h=>({id:h.id,ty:h.ty,i:h.i,n:h.n,gid:h.gid,t:h.t}));
   if(g){Object.assign(o,{ty:g.ty,i:g.i,n:g.n,st:g.st,end:g.end,go:g.go,done:Object.keys(g.ans),tot:g.tot,ready:Object.keys(g.ready||{}).filter(isP)});
     if(S.m==='play'||S.m==='result'){
@@ -1355,7 +1355,7 @@ S('Shake It Off','Taylor Swift',[["Happy", "Pharrell Williams"], ["Can’t Stop 
 S('Y Que Fue?','Don Miguelo',[["Ay Vamos", "J Balvin"], ["Hasta Abajo", "Don Omar"], ["Dura", "Daddy Yankee"]],1,29)
 ];})();
 
-KerstEngine.VER='23-dic-b';
+KerstEngine.VER='23-dic-c';KerstEngine.BUILD=2026122303;/* número creciente: el aviso de «nueva versión» solo sale si el organizador tiene un BUILD mayor */
 if(typeof module!=='undefined')module.exports=KerstEngine;
 </script>
 <script>
@@ -1648,7 +1648,7 @@ function makeApp(root,o){
     else if(mus&&!s.paused&&A.spPausedBy===s.qid&&!SPOT.st.playing){A.spPausedBy=null;SPOT.resume()}}
   function set(s){
     if(HOST&&!DEMO&&window.SPOT){const ok=SPOT.on()?1:0;if(A.spok!==ok){A.spok=ok;net.act({n:'',k:o.pin,t:'h',v:'spok',x:ok})}if(ok)spSync(s)}
-    if(!HOST&&!DEMO&&s.ver&&KerstEngine.VER&&s.ver!==KerstEngine.VER&&!A.verB){A.verB=1;const d=document.createElement('button');d.className='verb';d.textContent='⬆️ '+t.newVer;d.onclick=()=>location.reload();root.appendChild(d)}
+    if(!HOST&&!DEMO&&s.bld&&KerstEngine.BUILD&&s.bld>KerstEngine.BUILD&&!A.verB){A.verB=1;const d=document.createElement('button');d.className='verb';d.textContent='⬆️ '+t.newVer;d.onclick=()=>location.reload();root.appendChild(d)}
     if(!DEMO&&s.intro&&s.intro!==A.introSeen){const fresh=A.introSeen!==undefined||Date.now()+(s.t-Date.now())-s.intro<20000;A.introSeen=s.intro;if(fresh&&Date.now()-s.t<60000&&!document.getElementById('intro')&&typeof Intro==='function')Intro(true,()=>{})}
     if(HOST&&!DEMO&&s.host===false){LS.set('hostpin',null);location.href='/?lang='+L;return}
     const p=A.S;A.off=s.t-Date.now();A.S=s;PL=s.pl||PL;
